@@ -34,3 +34,5 @@ __pycache__/
 .DS_Store
 
 # Composer scaffold appends the scaffold files of the project root here.
+/.editorconfig
+/.gitattributes

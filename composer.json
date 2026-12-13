@@ -8,7 +8,16 @@
             "type": "path",
             "url": "/packages/drupal-*",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "holmartis/drupal-contact": "1.0.x-dev",
+                    "holmartis/drupal-content-seed": "1.0.x-dev",
+                    "holmartis/drupal-menu-editor": "1.0.x-dev",
+                    "holmartis/drupal-recipe-portfolio": "1.0.x-dev",
+                    "holmartis/drupal-seo": "1.0.x-dev",
+                    "holmartis/drupal-theme-components": "1.0.x-dev",
+                    "holmartis/drupal-typography": "1.0.x-dev"
+                }
             }
         },
         {
@@ -18,10 +27,22 @@
     ],
     "require": {
         "composer/installers": "^2.3",
+        "drupal/contact": "^1.0",
         "drupal/core-composer-scaffold": "^11.4",
         "drupal/core-recipe-unpack": "^11.4",
         "drupal/core-recommended": "^11.4",
-        "drush/drush": "^13.8"
+        "drupal/entity_reference_revisions": "^1.15",
+        "drupal/metatag": "^2.2",
+        "drupal/paragraphs": "^1.23",
+        "drupal/token": "^1.18",
+        "drush/drush": "^13.8",
+        "holmartis/drupal-contact": "^1.0@dev",
+        "holmartis/drupal-content-seed": "^1.0@dev",
+        "holmartis/drupal-menu-editor": "^1.0@dev",
+        "holmartis/drupal-recipe-portfolio": "^1.0@dev",
+        "holmartis/drupal-seo": "^1.0@dev",
+        "holmartis/drupal-theme-components": "^1.0@dev",
+        "holmartis/drupal-typography": "^1.0@dev"
     },
     "require-dev": {
         "drupal/core-dev": "^11.4"
