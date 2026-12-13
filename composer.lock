@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2c645e4db4a4d758cd17340ba3c007f1",
+    "content-hash": "270c4b1f22c1617119f8ba307893a1c5",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2571,6 +2571,59 @@
             }
         },
         {
+            "name": "holmartis/drupal-recipe-blog",
+            "version": "1.0.x-dev",
+            "dist": {
+                "type": "path",
+                "url": "/packages/drupal-recipe-blog",
+                "reference": "e35d371c2b7aa6f3c439d067cc6e88efccce4c96"
+            },
+            "require": {
+                "drupal/core": "^11.4 || ^12",
+                "drupal/metatag": "^2.2",
+                "drupal/paragraphs": "^1.23",
+                "holmartis/drupal-recipe-portfolio": "^1.0",
+                "holmartis/drupal-typography": "^1.0",
+                "php": ">=8.3"
+            },
+            "type": "drupal-recipe",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                },
+                "installer-name": "holmartis_blog"
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Holmartis",
+                    "email": "info@holmartis.com",
+                    "homepage": "https://holmartis.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Drupal recipe: multilingual blog for websites built with the Holmartis Portfolio recipe – articles with a summary, tags, an image and sources, tag pages, the newest or all articles as a section of landing pages, a feed and the editor permissions",
+            "homepage": "https://holmartis.com",
+            "keywords": [
+                "articles",
+                "blog",
+                "content model",
+                "drupal",
+                "drupal-recipe",
+                "multilingual",
+                "recipe"
+            ],
+            "support": {
+                "email": "support@holmartis.com"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": false
+            }
+        },
+        {
             "name": "holmartis/drupal-recipe-portfolio",
             "version": "1.0.x-dev",
             "dist": {
@@ -2719,6 +2772,61 @@
                 "portfolio",
                 "sdc",
                 "single directory components"
+            ],
+            "support": {
+                "email": "support@holmartis.com"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": false
+            }
+        },
+        {
+            "name": "holmartis/drupal-theme-ink",
+            "version": "1.0.x-dev",
+            "dist": {
+                "type": "path",
+                "url": "/packages/drupal-theme-ink",
+                "reference": "10b5a1d2267766928a2cf8e9d6783f43ff9eae0e"
+            },
+            "require": {
+                "drupal/core": "^11.4 || ^12",
+                "holmartis/drupal-recipe-blog": "^1.0",
+                "holmartis/drupal-theme-components": "^1.0",
+                "php": ">=8.3"
+            },
+            "type": "drupal-theme",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                },
+                "installer-name": "holmartis_ink"
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Holmartis",
+                    "email": "info@holmartis.com",
+                    "homepage": "https://holmartis.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Drupal theme for personal profiles and blogs: a calm, readable sub-theme of Holmartis Components with the components of articles, tags and sources for the Holmartis Blog recipe, light and dark color schemes and print styles for a CV",
+            "homepage": "https://holmartis.com",
+            "keywords": [
+                "blog",
+                "color scheme",
+                "cv",
+                "dark mode",
+                "drupal",
+                "drupal-theme",
+                "personal website",
+                "profile",
+                "sdc",
+                "single directory components",
+                "sub-theme"
             ],
             "support": {
                 "email": "support@holmartis.com"
@@ -13532,9 +13640,11 @@
         "holmartis/drupal-contact": 20,
         "holmartis/drupal-content-seed": 20,
         "holmartis/drupal-menu-editor": 20,
+        "holmartis/drupal-recipe-blog": 20,
         "holmartis/drupal-recipe-portfolio": 20,
         "holmartis/drupal-seo": 20,
         "holmartis/drupal-theme-components": 20,
+        "holmartis/drupal-theme-ink": 20,
         "holmartis/drupal-typography": 20
     },
     "prefer-stable": true,

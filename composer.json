@@ -13,9 +13,11 @@
                     "holmartis/drupal-contact": "1.0.x-dev",
                     "holmartis/drupal-content-seed": "1.0.x-dev",
                     "holmartis/drupal-menu-editor": "1.0.x-dev",
+                    "holmartis/drupal-recipe-blog": "1.0.x-dev",
                     "holmartis/drupal-recipe-portfolio": "1.0.x-dev",
                     "holmartis/drupal-seo": "1.0.x-dev",
                     "holmartis/drupal-theme-components": "1.0.x-dev",
+                    "holmartis/drupal-theme-ink": "1.0.x-dev",
                     "holmartis/drupal-typography": "1.0.x-dev"
                 }
             }
@@ -39,9 +41,11 @@
         "holmartis/drupal-contact": "^1.0@dev",
         "holmartis/drupal-content-seed": "^1.0@dev",
         "holmartis/drupal-menu-editor": "^1.0@dev",
+        "holmartis/drupal-recipe-blog": "^1.0@dev",
         "holmartis/drupal-recipe-portfolio": "^1.0@dev",
         "holmartis/drupal-seo": "^1.0@dev",
         "holmartis/drupal-theme-components": "^1.0@dev",
+        "holmartis/drupal-theme-ink": "^1.0@dev",
         "holmartis/drupal-typography": "^1.0@dev"
     },
     "require-dev": {
