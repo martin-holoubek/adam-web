@@ -10,6 +10,20 @@ Personal website of Adam Holoubek, a law student (Drupal 11): adam.holoubek.com 
 All content – texts, images, menus – lives in Drupal and is edited in the administration. Configuration and
 code are in git; a deploy never overwrites the content.
 
+## The site
+
+| Part | Where |
+|---|---|
+| Content model | recipes [Holmartis Portfolio](https://github.com/holmartis/drupal-recipe-portfolio) (landing pages built from sections, site information, contact form) and [Holmartis Blog](https://github.com/holmartis/drupal-recipe-blog) (articles with tags and sources, the article list section), applied once; the result is in `config/sync` |
+| Look | theme [Holmartis Ink](https://github.com/holmartis/drupal-theme-ink), a sub-theme of Holmartis Components; follows the light or dark setting of the visitor's device; a profile prints as a CV |
+| Structured data, sitemap | [Holmartis SEO](https://github.com/holmartis/drupal-module-seo): the owner as a `Person` (with the school as `affiliation`), `x-default` English |
+| Site module `adam_site` | the initial content in Czech and English (deploy hook `adam_site_deploy_initial_content`, `content/cs.json` and `content/en.json`; missing facts marked `[DOPLNIT: …]`, two placeholder articles to delete before the launch) and the `BlogPosting` of articles (`hook_holmartis_seo_json_ld_alter`) |
+| Content editor | role `content_editor`: landing pages, articles and tags in both languages, the main and footer menus, the site information |
+
+Unneeded parts of the portfolio recipe (case studies, technologies and their section types) are removed. The
+Holmartis packages (`holmartis/drupal-*`, version `1.0.x-dev` until their first release) come from a path
+repository, see [Local development](#local-development).
+
 ## Stack
 
 | Part | Version |
