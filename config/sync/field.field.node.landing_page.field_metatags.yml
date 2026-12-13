@@ -1,0 +1,23 @@
+uuid: 8ec8d9b5-ea8b-49df-bb7f-fae3b8d14b6c
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_metatags
+    - node.type.landing_page
+  module:
+    - metatag
+_core:
+  default_config_hash: cBiX0sr7wrs8e0scFmwE_zkiNRm1kjTn_i7NV1k_hOI
+id: node.landing_page.field_metatags
+field_name: field_metatags
+entity_type: node
+bundle: landing_page
+label: 'SEO (titulek, popis)'
+description: 'Titulek a popis pro vyhledávače. Prázdné hodnoty použijí výchozí nastavení webu.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: metatag

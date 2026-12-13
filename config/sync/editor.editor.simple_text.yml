@@ -1,0 +1,31 @@
+uuid: 65bc3319-c8c0-42d7-a633-6e927934f9e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.simple_text
+  module:
+    - ckeditor5
+_core:
+  default_config_hash: szwpvKIT3MX0TuV7-i3KusvrUJHJPH484CytdDXg3_g
+format: simple_text
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - bold
+      - italic
+      - '|'
+      - link
+      - '|'
+      - bulletedList
+      - numberedList
+  plugins:
+    ckeditor5_list:
+      properties:
+        reversed: false
+        startIndex: false
+        styles: false
+      multiBlock: true
+image_upload:
+  status: false

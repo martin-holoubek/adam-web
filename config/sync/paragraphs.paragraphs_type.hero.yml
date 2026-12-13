@@ -1,0 +1,12 @@
+uuid: 78f77880-2f24-4b4b-a8a2-cd7f57de5993
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: wUbAioY6C7mb4tC9xmAR3hObx9qZzsvTDwh0OW_cdWA
+id: hero
+label: 'Úvod stránky'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

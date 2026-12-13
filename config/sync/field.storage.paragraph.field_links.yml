@@ -1,0 +1,21 @@
+uuid: 66b8aeeb-2765-41d1-b696-97759711677c
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+_core:
+  default_config_hash: dyjHsy9kt76Rd_bDtnHFFY4VB5iQY9z93NoLC-LoR8Y
+id: paragraph.field_links
+field_name: field_links
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 2
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

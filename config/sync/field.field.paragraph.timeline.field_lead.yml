@@ -1,0 +1,21 @@
+uuid: 3add763b-c774-498c-a360-92bb32b9fb49
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - paragraphs.paragraphs_type.timeline
+_core:
+  default_config_hash: VZqROfkuaU16BYI5fE9rGogtx_MeRu_OmPsuSNv2a5A
+id: paragraph.timeline.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: timeline
+label: Úvod
+description: 'Nepovinné. Úvodní odstavec pod nadpisem.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

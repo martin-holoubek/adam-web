@@ -1,0 +1,21 @@
+uuid: fdc22833-7f2f-43ec-a3a4-51b109830f36
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_footer_note
+_core:
+  default_config_hash: Z_t6YSKEaE0GZPRRc9ckL6KmN0eum7bvCaA4yjU5hMU
+id: block_content.site_info.field_footer_note
+field_name: field_footer_note
+entity_type: block_content
+bundle: site_info
+label: 'Poznámka v patičce'
+description: 'Nepovinné. Krátká poznámka do patičky.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

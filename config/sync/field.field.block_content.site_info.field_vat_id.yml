@@ -1,0 +1,21 @@
+uuid: 00f4f7c8-263c-4d63-a5b0-4af1ce969151
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_vat_id
+_core:
+  default_config_hash: PzlR6SyiyJDiJAa713NvFTiD3w8Fe4GapkQEntukI7o
+id: block_content.site_info.field_vat_id
+field_name: field_vat_id
+entity_type: block_content
+bundle: site_info
+label: DIČ
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

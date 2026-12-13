@@ -1,0 +1,21 @@
+uuid: 5d12e073-204f-4b99-8f7f-416dc4646385
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_tagline
+_core:
+  default_config_hash: WlPrnPOw6850iv1_9qeIxBiQ06cRYJIbpOtPlDLaz-w
+id: block_content.site_info.field_tagline
+field_name: field_tagline
+entity_type: block_content
+bundle: site_info
+label: 'Podtitul (patička)'
+description: 'Nepovinné. Krátký řádek o osobě nebo organizaci, např. do patičky.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

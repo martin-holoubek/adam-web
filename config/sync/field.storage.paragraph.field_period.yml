@@ -1,0 +1,23 @@
+uuid: 1a174a8e-8047-49db-9850-831bdb268283
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: LXDKWtLpclLnRaYplwMUNGwqsW_dyOPCzMU8z9Jcuo4
+id: paragraph.field_period
+field_name: field_period
+entity_type: paragraph
+type: string
+settings:
+  max_length: 64
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

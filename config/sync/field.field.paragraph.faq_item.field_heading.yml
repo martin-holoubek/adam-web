@@ -1,0 +1,21 @@
+uuid: d8c1a65c-b1f0-46a7-8135-3e792a20fd01
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.faq_item
+_core:
+  default_config_hash: 5fTpzUEm0qv51rbEyI95uG1PF3VwRygn7k7XreIyvjQ
+id: paragraph.faq_item.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: faq_item
+label: Otázka
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

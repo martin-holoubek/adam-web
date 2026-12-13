@@ -1,0 +1,13 @@
+uuid: e0f348c8-74fb-4587-b97f-8cb2fd621cfd
+langcode: cs
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: sOb26JSy3fGpWkvR0WYN6_hMqj_6d1rvbvrkzp1yya0
+id: node_make_sticky_action
+label: 'Přilepit obsah nahoru v seznamu'
+type: node
+plugin: node_make_sticky_action
+configuration: {  }

@@ -1,0 +1,21 @@
+uuid: 284018bc-45ac-46e9-87b3-ee8f009ba44a
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.facts
+_core:
+  default_config_hash: aXK81tR8seY7zdeipmY8BQMxq_zcmQk45rMrhP6ERlY
+id: paragraph.facts.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: facts
+label: Nadpis
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

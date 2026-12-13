@@ -1,0 +1,18 @@
+uuid: c3e6ffac-e42c-4ae0-8b8c-1f4346097858
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.tags
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: PMMBliwLCopiElKzIE-XKDDzOh0JwPnL10g2GIZhNTQ
+id: taxonomy_term.tags
+target_entity_type_id: taxonomy_term
+target_bundle: tags
+default_langcode: site_default
+language_alterable: false

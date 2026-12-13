@@ -1,0 +1,22 @@
+uuid: 760585d1-2b39-4b42-bcf3-6f30d1bd2d24
+langcode: cs
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - holmartis_components
+_core:
+  default_config_hash: aeqlWs7HwctZeZC7ADcbxfqehJzBRfZKmuZz3DsH3_4
+id: holmartis_components_messages
+theme: holmartis_components
+region: content
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Stavové zprávy'
+  label_display: '0'
+  provider: system
+visibility: {  }

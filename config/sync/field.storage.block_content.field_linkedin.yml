@@ -1,0 +1,21 @@
+uuid: abe35d57-fb4c-49f4-91b0-c0595357d7b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+_core:
+  default_config_hash: atkrIfOMkQbfdCXqAygOaXdGrcZ2AXfCL-NCbjz1l0I
+id: block_content.field_linkedin
+field_name: field_linkedin
+entity_type: block_content
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

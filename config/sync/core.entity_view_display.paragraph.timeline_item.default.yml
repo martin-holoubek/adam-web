@@ -1,0 +1,52 @@
+uuid: ec77a0c5-8034-4232-9527-6518b9129776
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.timeline_item.field_heading
+    - field.field.paragraph.timeline_item.field_organization
+    - field.field.paragraph.timeline_item.field_period
+    - field.field.paragraph.timeline_item.field_text
+    - paragraphs.paragraphs_type.timeline_item
+_core:
+  default_config_hash: xVEarCTpyihL1b_SrXqt7XcJfIBw0QiirCJGjUEiz7I
+id: paragraph.timeline_item.default
+targetEntityType: paragraph
+bundle: timeline_item
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_organization:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_period:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

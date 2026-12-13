@@ -1,0 +1,12 @@
+uuid: 8ba7ba1f-01f9-4e34-b54f-7126b7172d5f
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: cH4vPuRXXnJ7O7QuPYIj5gGou1UNjTZ3j7sguGPblV0
+id: cta
+label: Výzva
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

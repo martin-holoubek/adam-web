@@ -1,0 +1,12 @@
+uuid: f578cbb2-8341-4dce-ac95-9e7694e94435
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: a1fpbDCYyqAFksvDYsTA_3eHAfjn0gX6LYALIcPRKvY
+id: faq_item
+label: Dotaz
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

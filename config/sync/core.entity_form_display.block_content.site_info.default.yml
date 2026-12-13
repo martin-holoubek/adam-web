@@ -1,0 +1,155 @@
+uuid: e3f74bb9-6779-4a57-bf6c-82aaf764a531
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.field.block_content.site_info.field_address
+    - field.field.block_content.site_info.field_affiliation
+    - field.field.block_content.site_info.field_availability
+    - field.field.block_content.site_info.field_company_id
+    - field.field.block_content.site_info.field_cv
+    - field.field.block_content.site_info.field_cv_label
+    - field.field.block_content.site_info.field_email
+    - field.field.block_content.site_info.field_footer_note
+    - field.field.block_content.site_info.field_founder
+    - field.field.block_content.site_info.field_github
+    - field.field.block_content.site_info.field_job_title
+    - field.field.block_content.site_info.field_linkedin
+    - field.field.block_content.site_info.field_locality
+    - field.field.block_content.site_info.field_logo
+    - field.field.block_content.site_info.field_name
+    - field.field.block_content.site_info.field_phone
+    - field.field.block_content.site_info.field_registry_note
+    - field.field.block_content.site_info.field_tagline
+    - field.field.block_content.site_info.field_vat_id
+    - image.style.thumbnail
+  module:
+    - image
+    - link
+    - media_library
+_core:
+  default_config_hash: P-uSglf8sQxALNkwDhWEm-0I1zQ8lLe9XblUL3fN8iA
+id: block_content.site_info.default
+targetEntityType: block_content
+bundle: site_info
+mode: default
+content:
+  field_affiliation:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_availability:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_cv:
+    type: media_library_widget
+    weight: 27
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_cv_label:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_email:
+    type: string_textfield
+    weight: 16
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_footer_note:
+    type: string_textfield
+    weight: 22
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_job_title:
+    type: string_textfield
+    weight: 14
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_linkedin:
+    type: link_default
+    weight: 25
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_locality:
+    type: string_textfield
+    weight: 19
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_logo:
+    type: image_image
+    weight: 28
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_name:
+    type: string_textfield
+    weight: 13
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_tagline:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  field_address: true
+  field_company_id: true
+  field_founder: true
+  field_github: true
+  field_phone: true
+  field_registry_note: true
+  field_vat_id: true

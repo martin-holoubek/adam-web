@@ -1,0 +1,21 @@
+uuid: 451176ab-039b-4cfb-8819-1b32462fc1e1
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_locality
+_core:
+  default_config_hash: Zmc6fg25m6MMjOcDPOwJkMECZEUcmqZP8hMndo6fdnk
+id: block_content.site_info.field_locality
+field_name: field_locality
+entity_type: block_content
+bundle: site_info
+label: Lokalita
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

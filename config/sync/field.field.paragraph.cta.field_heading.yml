@@ -1,0 +1,21 @@
+uuid: ce56266b-88b5-4b1e-97c6-bdf2d9f8faba
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.cta
+_core:
+  default_config_hash: 6Sx4nCTvKn3l8ZueSIO4kzvDKODRVm7zkYnnSuPq_go
+id: paragraph.cta.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: cta
+label: Nadpis
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

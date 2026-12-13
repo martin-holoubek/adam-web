@@ -1,0 +1,11 @@
+uuid: 9058385f-c677-4c49-b4d1-de987fcaf319
+langcode: cs
+status: true
+dependencies:
+  module:
+    - contact
+id: contact_message.token
+label: Token
+description: null
+targetEntityType: contact_message
+cache: true

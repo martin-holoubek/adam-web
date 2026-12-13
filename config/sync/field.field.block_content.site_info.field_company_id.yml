@@ -1,0 +1,21 @@
+uuid: 5404e805-2571-49c6-bb00-6421ef83bd40
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_company_id
+_core:
+  default_config_hash: crsGX-K2bqKTeItXCt1cuszo6xm5W8Gr44IqgPCqt5Q
+id: block_content.site_info.field_company_id
+field_name: field_company_id
+entity_type: block_content
+bundle: site_info
+label: IČO
+description: 'Nepovinné. Identifikační číslo (IČO), např. z obchodního rejstříku.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

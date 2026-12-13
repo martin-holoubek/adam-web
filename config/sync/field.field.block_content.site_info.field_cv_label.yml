@@ -1,0 +1,21 @@
+uuid: d5f46221-151e-49d9-be8d-ea9cabc4cce4
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_cv_label
+_core:
+  default_config_hash: tA2YTGOOYdki_EvoSzYGDlkWCSDoFEhGb5RuSY0vY2I
+id: block_content.site_info.field_cv_label
+field_name: field_cv_label
+entity_type: block_content
+bundle: site_info
+label: 'Text odkazu na životopis'
+description: 'Nepovinné. Text odkazu na životopis, např. „Stáhnout životopis“.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,13 @@
+uuid: 0e1b190c-e374-4779-b0e7-95f80f525b0e
+langcode: cs
+status: false
+dependencies:
+  module:
+    - block_content
+_core:
+  default_config_hash: Q7yUUYeRLByl-MCGveKKF_KhAtNICLCMJuKWfugCvso
+id: block_content.full
+label: Celé
+description: ''
+targetEntityType: block_content
+cache: true

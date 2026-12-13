@@ -1,0 +1,21 @@
+uuid: 933b5216-e4c4-4879-8922-ebf12897760f
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+_core:
+  default_config_hash: VX1zmVGWjlVC6Z3Tj24c7QihMT41IdbK7YVt4L1lZ0k
+id: block_content.field_founder
+field_name: field_founder
+entity_type: block_content
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

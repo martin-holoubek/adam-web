@@ -1,0 +1,14 @@
+uuid: 43767aba-84e6-4838-9dd1-8193f44aea26
+langcode: cs
+status: true
+dependencies:
+  config:
+    - user.role.content_editor
+  module:
+    - user
+id: user_remove_role_action.content_editor
+label: 'Odebrat vybraným uživatelům roli Content editor'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: content_editor

@@ -1,0 +1,31 @@
+uuid: 808a27de-1b60-4300-a9f9-0523fadec5ed
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_tag
+    - paragraphs.paragraphs_type.article_list
+    - taxonomy.vocabulary.tags
+_core:
+  default_config_hash: sQ-5QaQni2wvI77W34a72Uy9U3D7hr5R-ezodrGOi-A
+id: paragraph.article_list.field_tag
+field_name: field_tag
+entity_type: paragraph
+bundle: article_list
+label: Štítek
+description: 'Nepovinné. Jen články s tímto štítkem; prázdné = všechny.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      tags: tags
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

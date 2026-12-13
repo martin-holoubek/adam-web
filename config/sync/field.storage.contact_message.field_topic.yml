@@ -1,0 +1,35 @@
+uuid: e028a0a4-9afa-44e2-997f-c8f101f673b5
+langcode: cs
+status: true
+dependencies:
+  module:
+    - contact
+    - options
+_core:
+  default_config_hash: qhZ5KdgacjoT9whS6ZN7FN7k8hFtZZDNDb55Y9DdXDo
+id: contact_message.field_topic
+field_name: field_topic
+entity_type: contact_message
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: general
+      label: 'Obecný dotaz'
+    -
+      value: opportunity
+      label: 'Stáž, brigáda nebo spolupráce'
+    -
+      value: writing
+      label: 'K textu na webu'
+    -
+      value: other
+      label: Jiné
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

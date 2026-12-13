@@ -1,0 +1,47 @@
+uuid: 35890954-db01-419b-93d0-ba2e6cec5021
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cta.field_heading
+    - field.field.paragraph.cta.field_links
+    - field.field.paragraph.cta.field_text
+    - paragraphs.paragraphs_type.cta
+  module:
+    - link
+_core:
+  default_config_hash: 8l6Xr2PP9B2b3cDIAywb2Ba5QZTbGp4R87lh4w5mBG8
+id: paragraph.cta.default
+targetEntityType: paragraph
+bundle: cta
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_links:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

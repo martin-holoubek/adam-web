@@ -1,0 +1,18 @@
+uuid: c86bf498-6360-4af8-8298-922c25c0f0f8
+langcode: cs
+status: true
+dependencies:
+  module:
+    - contact
+    - media
+    - system
+_core:
+  default_config_hash: j5zLMOdJBqC0bMvSdth5UebkprJB8g_2FXHqhfpJzow
+id: anonymous
+label: Anonym
+weight: 0
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access site-wide contact form'
+  - 'view media'

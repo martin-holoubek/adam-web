@@ -1,0 +1,21 @@
+uuid: 7095e65f-4721-4d1a-859d-3cd828d9cd38
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_kicker
+    - paragraphs.paragraphs_type.hero
+_core:
+  default_config_hash: 7jYolD6CR4um-txc5p-C90gHr_k99s-t-jmWOi6C55w
+id: paragraph.hero.field_kicker
+field_name: field_kicker
+entity_type: paragraph
+bundle: hero
+label: Nadtitulek
+description: 'Nepovinné. Krátký řádek nad nadpisem.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

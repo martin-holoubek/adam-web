@@ -1,0 +1,26 @@
+uuid: 5a1e05ea-1e0c-4fb7-855b-f92afa89116d
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - filter.format.article_text
+    - node.type.article
+  module:
+    - text
+_core:
+  default_config_hash: Gf0udqCXkp9y8gbMitb-1ybyy2QjjwjuN3UxzPvtx_I
+id: node.article.field_body
+field_name: field_body
+entity_type: node
+bundle: article
+label: Text
+description: 'Mezititulky, seznamy a citace jsou v liště editoru.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - article_text
+field_type: text_long

@@ -1,0 +1,18 @@
+uuid: 50b8fa12-f48c-41b8-bab6-6110d87ca8f6
+langcode: cs
+status: true
+dependencies:
+  theme:
+    - holmartis_ink
+id: holmartis_ink_primary_admin_actions
+theme: holmartis_ink
+region: content
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Hlavní akce správy'
+  label_display: '0'
+  provider: core
+visibility: {  }

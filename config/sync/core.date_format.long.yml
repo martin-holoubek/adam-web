@@ -1,0 +1,10 @@
+uuid: 0d4d0343-26ea-4154-a76c-03cf9926858a
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 5B4_r5Vd0_9UaJwtAC5yFCm9-k8NNvp1xiQNhFFkknU
+id: long
+label: 'Výchozí dlouhý formát data'
+locked: false
+pattern: 'l, j F Y - H:i'

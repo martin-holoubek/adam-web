@@ -1,0 +1,22 @@
+uuid: 6b65923c-6c08-4cc7-a514-c10ae3fec761
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - node
+_core:
+  default_config_hash: fIR3KY6-oKkOoKr12Zzvik5Keh8b8USGGcp_u_KvRN4
+id: node.field_share_image
+field_name: field_share_image
+entity_type: node
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

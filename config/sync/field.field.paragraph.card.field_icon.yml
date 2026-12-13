@@ -1,0 +1,23 @@
+uuid: 461a38f8-70fa-427a-bd57-798017c56774
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_icon
+    - paragraphs.paragraphs_type.card
+  module:
+    - options
+_core:
+  default_config_hash: QUiSGlMFMlAwqfAQzFT8rwA9G1cWYKL7gX5JDayepk0
+id: paragraph.card.field_icon
+field_name: field_icon
+entity_type: paragraph
+bundle: card
+label: Ikona
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

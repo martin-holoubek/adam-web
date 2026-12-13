@@ -1,0 +1,21 @@
+uuid: 31503370-8fea-42c4-8f60-2622e74f5c83
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.timeline_item
+_core:
+  default_config_hash: JpNF1MFv40aQakElP_pvyHoMZKBoYnnyOg0T5h3PsWk
+id: paragraph.timeline_item.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: timeline_item
+label: Nadpis
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

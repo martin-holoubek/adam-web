@@ -1,0 +1,23 @@
+uuid: 03ec1f0b-92f5-4638-8e4f-d6c60e86e0f5
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 6Xy9A02RHh_gIXc9U3-zQaU-RPg6TAlhn_Nqo3wssRo
+name: width_1600
+label: 'Width 1600 px (WebP)'
+effects:
+  3aad704f-6098-4599-a049-ab5cf10a33c7:
+    uuid: 3aad704f-6098-4599-a049-ab5cf10a33c7
+    id: image_scale
+    weight: 0
+    data:
+      width: 1600
+      height: null
+      upscale: false
+  c8f97da8-34a9-4ed8-b5b4-970d655c9e18:
+    uuid: c8f97da8-34a9-4ed8-b5b4-970d655c9e18
+    id: image_convert
+    weight: 1
+    data:
+      extension: webp

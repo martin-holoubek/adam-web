@@ -1,0 +1,13 @@
+uuid: 2e751a14-f79a-4403-931a-381f3e127393
+langcode: cs
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: N0RDBTqiK4dKoN4p4oW2j0SGWycdHyALUe9M-Ofp89U
+id: node_promote_action
+label: 'Zobrazit na titulní stránce'
+type: node
+plugin: node_promote_action
+configuration: {  }

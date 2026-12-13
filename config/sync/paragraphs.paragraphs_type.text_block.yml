@@ -1,0 +1,12 @@
+uuid: d1ad0502-82d3-4f8b-b658-5c2f9dfef62a
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: '-XfIRZuZpWeWn568O-mPKMmJsng_shSEDxt8U3XrUL0'
+id: text_block
+label: Text
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

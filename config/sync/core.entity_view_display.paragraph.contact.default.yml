@@ -1,0 +1,52 @@
+uuid: 05af0dc5-88ad-4dcf-9e3e-1980b1988bac
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.contact.field_anchor
+    - field.field.paragraph.contact.field_heading
+    - field.field.paragraph.contact.field_kicker
+    - field.field.paragraph.contact.field_lead
+    - paragraphs.paragraphs_type.contact
+_core:
+  default_config_hash: RoO8ASZJkFWXhZwvsN0Dd_F3GD663fFw09MfeCc0be4
+id: paragraph.contact.default
+targetEntityType: paragraph
+bundle: contact
+mode: default
+content:
+  field_anchor:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_kicker:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_lead:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

@@ -1,0 +1,21 @@
+uuid: 2089085d-e689-45d6-ad74-7e95c6d66f9e
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.card
+_core:
+  default_config_hash: pnWaz9IwBzieVhZBpkbGGboIXOXxinXM2NMttkYuGd0
+id: paragraph.card.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: card
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

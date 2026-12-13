@@ -1,0 +1,29 @@
+uuid: f3cc3200-38b3-4d10-a138-cba88eea17fa
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.fact
+    - paragraphs.paragraphs_type.hero
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: coXtAanmrNJ0SOYS7m9QNLAXs-OD1Ct__ltBD3LkRww
+id: paragraph.hero.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: hero
+label: Fakta
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      fact: fact
+    negate: 0
+field_type: entity_reference_revisions

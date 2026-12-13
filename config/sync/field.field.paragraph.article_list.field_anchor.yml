@@ -1,0 +1,21 @@
+uuid: 814f56d0-0793-4681-aed7-bdb71aea41ad
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_anchor
+    - paragraphs.paragraphs_type.article_list
+_core:
+  default_config_hash: diMej3IhH-c96TBGhNv-QpZd9EZWa7sxINXywkxhhJk
+id: paragraph.article_list.field_anchor
+field_name: field_anchor
+entity_type: paragraph
+bundle: article_list
+label: Kotva
+description: 'Nepovinné. Název, kterým se na sekci odkazuje: část adresy stránky za #, např. „clanky“ pro /o-mne#clanky. Malá písmena bez diakritiky, číslice a pomlčky.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

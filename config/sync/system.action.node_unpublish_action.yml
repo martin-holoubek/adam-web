@@ -1,0 +1,13 @@
+uuid: 9061865d-6c88-4d8a-bd1f-ba1e4f3ed6b3
+langcode: cs
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: C7X8h9FWlwkQ9y5mnU2JzgaZICAdc6HFbPVbhvjlAYE
+id: node_unpublish_action
+label: 'Skrýt obsah'
+type: node
+plugin: 'entity:unpublish_action:node'
+configuration: {  }

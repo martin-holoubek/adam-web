@@ -1,0 +1,40 @@
+uuid: 347ce4f9-4e29-4ba9-a4b0-3f2b102fc779
+langcode: cs
+status: true
+dependencies:
+  module:
+    - holmartis_typography
+_core:
+  default_config_hash: c-RS0I65Qkjao2SMP0XxCi63do8u9zHC6fp57kvMc_g
+name: 'Simple text'
+format: simple_text
+weight: -5
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<br> <p> <strong> <em> <a href> <ul> <ol> <li>'
+      filter_html_help: false
+      filter_html_nofollow: false
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: true
+    weight: 0
+    settings:
+      filter_url_length: 72
+  holmartis_typography_nbsp:
+    id: holmartis_typography_nbsp
+    provider: holmartis_typography
+    status: true
+    weight: 20
+    settings: {  }

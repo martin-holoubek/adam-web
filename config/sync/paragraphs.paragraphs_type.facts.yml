@@ -1,0 +1,12 @@
+uuid: fce2ffd4-2d4a-4a1c-b634-11fd159989c9
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: qgheUFx-Q-MK61XAVsgvBqNgQzws7FdKKvucvhn6n8E
+id: facts
+label: 'Profil v kostce'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

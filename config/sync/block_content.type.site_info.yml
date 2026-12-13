@@ -1,0 +1,10 @@
+uuid: ce2aa532-df54-4fbc-90d0-d2ac8e536d6d
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: WEDloF9uA5PA1_41zxGGHQPc1aag_x_pZCn1hEmy7mk
+id: site_info
+label: 'Údaje o provozovateli'
+revision: true
+description: null

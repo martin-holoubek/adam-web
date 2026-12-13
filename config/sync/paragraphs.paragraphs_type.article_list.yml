@@ -1,0 +1,12 @@
+uuid: 4b07ac4c-2e65-425b-9ed6-365a11763bfd
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 4Vb_y6zA1fnC28dE0pe04vhVaixBKt0WCpSOZH0T5u4
+id: article_list
+label: Články
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

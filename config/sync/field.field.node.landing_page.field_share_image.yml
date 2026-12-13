@@ -1,0 +1,26 @@
+uuid: 04ec8117-13d1-47bb-8bd4-1bbede85238d
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_share_image
+    - media.type.image
+    - node.type.landing_page
+_core:
+  default_config_hash: '-wUB4tBlREsQymXl31bzZlOg0yCVwqEx9MfI6nkXAnQ'
+id: node.landing_page.field_share_image
+field_name: field_share_image
+entity_type: node
+bundle: landing_page
+label: 'Obrázek pro sdílení'
+description: 'Obrázek, který se ukáže při sdílení stránky na sociálních sítích (Open Graph).'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

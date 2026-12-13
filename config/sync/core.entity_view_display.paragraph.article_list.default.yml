@@ -1,0 +1,28 @@
+uuid: cbf777d8-ed09-474c-86e2-d3ce2ed8d5c8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.article_list.field_anchor
+    - field.field.paragraph.article_list.field_count
+    - field.field.paragraph.article_list.field_heading
+    - field.field.paragraph.article_list.field_kicker
+    - field.field.paragraph.article_list.field_lead
+    - field.field.paragraph.article_list.field_link
+    - field.field.paragraph.article_list.field_tag
+    - paragraphs.paragraphs_type.article_list
+_core:
+  default_config_hash: Cd0s8tpJuY_z4fFPaBEe0pWKdW7n0Abexg8B_J8ANWk
+id: paragraph.article_list.default
+targetEntityType: paragraph
+bundle: article_list
+mode: default
+content: {  }
+hidden:
+  field_anchor: true
+  field_count: true
+  field_heading: true
+  field_kicker: true
+  field_lead: true
+  field_link: true
+  field_tag: true

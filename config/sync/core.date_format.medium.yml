@@ -1,0 +1,10 @@
+uuid: 61ff3670-085c-43bc-b224-aa9dd3e0589c
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: q7pDV2d9qFh1IVqvymOxUUYGSziZDeg961wURC0cSLs
+id: medium
+label: 'Výchozí střední formát data'
+locked: false
+pattern: 'D, j M Y - H:i'

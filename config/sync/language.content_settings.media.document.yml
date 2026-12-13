@@ -1,0 +1,18 @@
+uuid: 32b4b1fc-119e-4477-86e4-b875b72a8e12
+langcode: en
+status: true
+dependencies:
+  config:
+    - media.type.document
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: GZtueBb866PJDGVJjrtGvn8qv0VaXxjikDu2GdnsNWg
+id: media.document
+target_entity_type_id: media
+target_bundle: document
+default_langcode: site_default
+language_alterable: false

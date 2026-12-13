@@ -1,0 +1,12 @@
+uuid: 63555932-568e-4d57-8f02-b5d0f2da9758
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 9opAEc4Eqmb2gDf5XWiOZefT1d8w4HV_fb6fEAmEcNY
+id: faq
+label: 'Časté dotazy'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

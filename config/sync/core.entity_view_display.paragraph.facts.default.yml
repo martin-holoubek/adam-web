@@ -1,0 +1,64 @@
+uuid: 16ee5ec4-5d08-4b00-bf18-25535468b3f0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.facts.field_anchor
+    - field.field.paragraph.facts.field_heading
+    - field.field.paragraph.facts.field_items
+    - field.field.paragraph.facts.field_kicker
+    - field.field.paragraph.facts.field_lead
+    - paragraphs.paragraphs_type.facts
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: uTFim5n_81CpClShMMR3JlGZncNaKSpZWxSmEva4N0U
+id: paragraph.facts.default
+targetEntityType: paragraph
+bundle: facts
+mode: default
+content:
+  field_anchor:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_kicker:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_lead:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

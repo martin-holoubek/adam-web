@@ -1,0 +1,25 @@
+uuid: 059ece06-aea4-4bb0-a7ba-eed2dde7b08c
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link
+    - paragraphs.paragraphs_type.cards
+  module:
+    - link
+_core:
+  default_config_hash: kfAU-Kp_J5ZU-0Cr2XLnS0M6HU36aqbz36hsjQ-KM24
+id: paragraph.cards.field_link
+field_name: field_link
+entity_type: paragraph
+bundle: cards
+label: 'Odkaz pod kartami'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

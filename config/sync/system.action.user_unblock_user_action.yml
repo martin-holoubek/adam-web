@@ -1,0 +1,13 @@
+uuid: 8d9bbf42-027c-43ad-8537-f820d5f760ed
+langcode: cs
+status: true
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: SPsUXsR3Rc8d1y3gewzaAKWa1ncea_ywXX3f7LTn7k0
+id: user_unblock_user_action
+label: 'Odblokovat vybrané uživatele'
+type: user
+plugin: user_unblock_user_action
+configuration: {  }

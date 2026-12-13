@@ -1,0 +1,57 @@
+_core:
+  default_config_hash: ePzAnb3myFzDY7yNem_clyIczEbSlyJtMOkwMqyFDps
+langcode: cs
+identity:
+  type: Person
+  subtype: ''
+  entity_type: block_content
+  bundle: site_info
+  fields:
+    name: field_name
+    job_title: field_job_title
+    description: ''
+    email: field_email
+    telephone: ''
+    address: ''
+    postal_code: ''
+    locality: field_locality
+    region: ''
+    country: ''
+    latitude: ''
+    longitude: ''
+    map: ''
+    vat_id: ''
+    logo: ''
+    same_as:
+      - field_linkedin
+  country: CZ
+  theme_logo: false
+  area_served: {  }
+  opening_hours: {  }
+  related:
+    -
+      property: affiliation
+      type: CollegeOrUniversity
+      field: field_affiliation
+site_author:
+  type: Organization
+  label: 'Web:'
+  name: Holmartis
+  url: 'https://holmartis.com/cs'
+  id: ''
+x_default: en
+error_pages_noindex: true
+remove_generator: true
+faq:
+  sections_field: field_sections
+  section_bundle: faq
+  items_field: field_items
+  question_field: field_heading
+  answer_field: field_body
+breadcrumb_bundles:
+  - article
+sitemap:
+  enabled: true
+  bundles:
+    - landing_page
+    - article

@@ -1,0 +1,10 @@
+settings:
+  allowed_values:
+    -
+      label: 'General question'
+    -
+      label: 'Internship, job or cooperation'
+    -
+      label: 'About a text on this website'
+    -
+      label: Other

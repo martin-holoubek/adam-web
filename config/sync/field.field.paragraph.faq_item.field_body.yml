@@ -1,0 +1,26 @@
+uuid: b81c1dd9-d884-49b7-a7ec-bcc90df05c66
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_body
+    - filter.format.simple_text
+    - paragraphs.paragraphs_type.faq_item
+  module:
+    - text
+_core:
+  default_config_hash: h-TZt5CxXwpQaElK0LuA-bTEsY7IB3USMsb5jUjQgCs
+id: paragraph.faq_item.field_body
+field_name: field_body
+entity_type: paragraph
+bundle: faq_item
+label: Odpověď
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_text
+field_type: text_long

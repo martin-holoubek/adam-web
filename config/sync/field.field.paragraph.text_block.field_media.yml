@@ -1,0 +1,26 @@
+uuid: 7cd5b214-5d4d-4795-a8cd-3de75b9c35a4
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_media
+    - media.type.image
+    - paragraphs.paragraphs_type.text_block
+_core:
+  default_config_hash: NgjLS0C1JleSprFyeG63VefWMlBGu_65GjWk-FmYfl8
+id: paragraph.text_block.field_media
+field_name: field_media
+entity_type: paragraph
+bundle: text_block
+label: Fotka
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

@@ -1,0 +1,13 @@
+uuid: 06029c41-13ab-4ff1-a569-4fabb00f8fb3
+langcode: cs
+status: true
+dependencies:
+  module:
+    - taxonomy
+_core:
+  default_config_hash: iukUENpf8CFvjZbGGacKX_Ges0-lU9z6zvsd32P6kbo
+id: taxonomy_term.full
+label: 'Stránka termínu taxonomie'
+description: ''
+targetEntityType: taxonomy_term
+cache: true

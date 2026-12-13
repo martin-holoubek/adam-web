@@ -1,0 +1,13 @@
+uuid: a6e9db6a-2dc0-40de-b026-749785122513
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: v0n3Jtqlko_R_idOn47xp1ZRWXOxVNX7ZZBgfK66tc0
+name: 'Stránka ze sekcí'
+type: landing_page
+description: 'Stránka složená ze sekcí, např. úvod, karty, časová osa nebo kontakt.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

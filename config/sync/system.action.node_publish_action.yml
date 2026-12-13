@@ -1,0 +1,13 @@
+uuid: facc8b4e-3329-4bec-b99b-5a7803e9fe0e
+langcode: cs
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 2B9uF8NL5gutNKSdPRAhhAsDWFZZG1PJOBmx0aBGd_0
+id: node_publish_action
+label: 'Zveřejnit obsah'
+type: node
+plugin: 'entity:publish_action:node'
+configuration: {  }

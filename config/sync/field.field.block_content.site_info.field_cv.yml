@@ -1,0 +1,26 @@
+uuid: b2d43715-aeca-496e-968f-be998c44a791
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_cv
+    - media.type.document
+_core:
+  default_config_hash: 6BbUYTgeisE6ITUr1cJIQt0D1zlnj903auqczjbQERE
+id: block_content.site_info.field_cv
+field_name: field_cv
+entity_type: block_content
+bundle: site_info
+label: 'Životopis (PDF)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      document: document
+field_type: entity_reference

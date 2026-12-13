@@ -1,0 +1,78 @@
+uuid: c25a6153-fc91-4186-8811-645c2dc5dc73
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cards.field_anchor
+    - field.field.paragraph.cards.field_heading
+    - field.field.paragraph.cards.field_items
+    - field.field.paragraph.cards.field_kicker
+    - field.field.paragraph.cards.field_lead
+    - field.field.paragraph.cards.field_link
+    - paragraphs.paragraphs_type.cards
+  module:
+    - entity_reference_revisions
+    - link
+_core:
+  default_config_hash: cfTKqoZKtJx5FF_X5iCyp7nXWsGlIrqJL2krKO8G0_4
+id: paragraph.cards.default
+targetEntityType: paragraph
+bundle: cards
+mode: default
+content:
+  field_anchor:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_kicker:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_lead:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden: {  }

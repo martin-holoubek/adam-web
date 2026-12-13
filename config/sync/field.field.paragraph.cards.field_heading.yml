@@ -1,0 +1,21 @@
+uuid: 9e21d618-6a80-426b-a5f6-d515f48ec6f6
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.cards
+_core:
+  default_config_hash: KK8QIF3u25GHqTGVlfcGvNpX3XcARBmL7exUCN99Lg4
+id: paragraph.cards.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: cards
+label: Nadpis
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

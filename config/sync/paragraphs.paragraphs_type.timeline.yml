@@ -1,0 +1,12 @@
+uuid: cc5cde2c-392d-4119-a3a0-52cece727363
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: jnv8XdvifKfuVQu5eC1pO886qszWENoVFUXy2m54yBQ
+id: timeline
+label: 'Časová osa'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

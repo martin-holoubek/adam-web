@@ -1,0 +1,13 @@
+uuid: 156e9d05-25c9-4f85-9a2e-3b39ad135e17
+langcode: cs
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: h3BeHVei4Lnyqbkao3YiF4KqoY-DhRvUNfEgKG8Rgjg
+id: paragraph.preview
+label: Náhled
+description: null
+targetEntityType: paragraph
+cache: true

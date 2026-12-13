@@ -1,0 +1,21 @@
+uuid: 77d0f8d7-a902-43c2-9f93-e577bda0c875
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_anchor
+    - paragraphs.paragraphs_type.facts
+_core:
+  default_config_hash: I7VP_rUlcK_vOU2aOa9ul9VbXJUG18Yrqy6Iugi4ONc
+id: paragraph.facts.field_anchor
+field_name: field_anchor
+entity_type: paragraph
+bundle: facts
+label: 'Kotva (část adresy za #)'
+description: 'Nepovinné. Název, kterým se na sekci odkazuje: část adresy stránky za #, např. „kontakt“ pro /sluzby#kontakt. Malá písmena bez diakritiky, číslice a pomlčky.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

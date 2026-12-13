@@ -1,0 +1,21 @@
+uuid: 6b9951d7-770d-4efc-b020-6c50111c93ca
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_registry_note
+_core:
+  default_config_hash: bu28Q0Oiy0JxpHjfxBUaQs-pyKRUbepwCz21yH-5RMY
+id: block_content.site_info.field_registry_note
+field_name: field_registry_note
+entity_type: block_content
+bundle: site_info
+label: 'Zápis v rejstříku'
+description: 'Nepovinné. Zápis v obchodním nebo živnostenském rejstříku, např. soud a spisová značka.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

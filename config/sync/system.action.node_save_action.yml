@@ -1,0 +1,13 @@
+uuid: e2876f63-39fe-4805-90da-2bd26ebaa515
+langcode: cs
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: LhdsoZPL_pFas2fjaAWue4zvrQ_tEVofLYtcNec-JGM
+id: node_save_action
+label: 'Uložit obsah'
+type: node
+plugin: 'entity:save_action:node'
+configuration: {  }

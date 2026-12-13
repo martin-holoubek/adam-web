@@ -1,0 +1,22 @@
+uuid: d060dc33-75d1-4e0b-aa38-a166ab89ba39
+langcode: cs
+status: true
+dependencies:
+  theme:
+    - holmartis_components
+_core:
+  default_config_hash: T0wbI6qVdThbbIqXDZFg_1VZ3_ittXBdEoUH7d7ux_E
+id: holmartis_components_local_tasks
+theme: holmartis_components
+region: content
+weight: -20
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Záložky
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

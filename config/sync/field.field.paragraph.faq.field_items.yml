@@ -1,0 +1,29 @@
+uuid: ae5cd60c-4fbf-4596-9358-31dc2700a2fa
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.faq
+    - paragraphs.paragraphs_type.faq_item
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: I24ftQq_tPCjkLy7NqtW2lbq2TwFftaKteNPj4sHja0
+id: paragraph.faq.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: faq
+label: Dotazy
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      faq_item: faq_item
+    negate: 0
+field_type: entity_reference_revisions

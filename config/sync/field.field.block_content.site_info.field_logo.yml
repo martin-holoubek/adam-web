@@ -1,0 +1,40 @@
+uuid: 6e0c0e76-871e-4f0c-ad23-c26ac2c3e4da
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_logo
+  module:
+    - image
+_core:
+  default_config_hash: 5-nLfx77AVVbXH44lMk8Zt7Ks9cIhlJTN653vb9i6to
+id: block_content.site_info.field_logo
+field_name: field_logo
+entity_type: block_content
+bundle: site_info
+label: 'Logo (strukturovaná data)'
+description: 'Čtvercové PNG nebo JPEG, alespoň 112 × 112 pixelů, pro vyhledávače (schema.org logo). Logo v záhlaví stránky je ze vzhledu webu.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: site
+  file_extensions: 'png jpg jpeg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: 112x112
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

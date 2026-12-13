@@ -1,0 +1,84 @@
+uuid: 9b52b79d-b5e8-4abe-8c32-674b28456528
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - filter.format.article_text
+    - filter.format.simple_text
+    - media.type.document
+    - media.type.image
+    - node.type.article
+    - node.type.landing_page
+    - system.menu.footer
+    - system.menu.main
+    - taxonomy.vocabulary.tags
+  module:
+    - block_content
+    - content_translation
+    - file
+    - filter
+    - holmartis_menu_editor
+    - media
+    - menu_link_content
+    - node
+    - paragraphs
+    - path
+    - system
+    - taxonomy
+_core:
+  default_config_hash: g-zSnaBXJnH7VoimReFb6KcLjIgHCU-hisiShtZ9hjQ
+id: content_editor
+label: 'Editor obsahu'
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access block library'
+  - 'access content overview'
+  - 'access files overview'
+  - 'access media overview'
+  - 'access taxonomy overview'
+  - 'administer url aliases'
+  - 'create article content'
+  - 'create content translations'
+  - 'create document media'
+  - 'create image media'
+  - 'create landing_page content'
+  - 'create terms in tags'
+  - 'create url aliases'
+  - 'delete any article content'
+  - 'delete content translations'
+  - 'delete own files'
+  - 'delete own image media'
+  - 'delete terms in tags'
+  - 'edit any article content'
+  - 'edit any document media'
+  - 'edit any image media'
+  - 'edit any landing_page content'
+  - 'edit any site_info block content'
+  - 'edit links in menu footer'
+  - 'edit links in menu main'
+  - 'edit terms in tags'
+  - 'revert all revisions'
+  - 'revert any site_info block content revisions'
+  - 'revert article revisions'
+  - 'revert landing_page revisions'
+  - 'translate article node'
+  - 'translate block_content'
+  - 'translate document media'
+  - 'translate image media'
+  - 'translate landing_page node'
+  - 'translate menu_link_content'
+  - 'translate paragraph'
+  - 'translate tags taxonomy_term'
+  - 'update content translations'
+  - 'use text format article_text'
+  - 'use text format simple_text'
+  - 'view all revisions'
+  - 'view any site_info block content history'
+  - 'view article revisions'
+  - 'view landing_page revisions'
+  - 'view media'
+  - 'view own unpublished content'
+  - 'view the administration theme'

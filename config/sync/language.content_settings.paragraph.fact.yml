@@ -1,0 +1,18 @@
+uuid: 12aec120-bfac-4984-a3dc-aa0ba66ebf09
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.fact
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: pn5h8TcvkAcfvsI0jl36n7x8xEtS1SPHU1AbmQHPRbU
+id: paragraph.fact
+target_entity_type_id: paragraph
+target_bundle: fact
+default_langcode: site_default
+language_alterable: false

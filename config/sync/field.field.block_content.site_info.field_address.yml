@@ -1,0 +1,21 @@
+uuid: 76d12a61-ecd1-4526-970c-f1319e842d7d
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_address
+_core:
+  default_config_hash: n5pU1Tn6keRNdSniYh7OY-8yHevvG04MHDfthSKyHns
+id: block_content.site_info.field_address
+field_name: field_address
+entity_type: block_content
+bundle: site_info
+label: 'Místo podnikání'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

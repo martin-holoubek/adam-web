@@ -1,0 +1,29 @@
+uuid: 3d36f7cb-b1fc-44bd-aee5-77bee72e846f
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.timeline
+    - paragraphs.paragraphs_type.timeline_item
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: ObyuKukEsyb8Z6kPErLyfwkkgpbGuXa5WX3rXnrxUKY
+id: paragraph.timeline.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: timeline
+label: Položky
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      timeline_item: timeline_item
+    negate: 0
+field_type: entity_reference_revisions

@@ -1,0 +1,21 @@
+uuid: 894a90d3-68e6-4cf5-86bf-73451d62a208
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_organization
+    - paragraphs.paragraphs_type.timeline_item
+_core:
+  default_config_hash: jebK2qYQu8MO8f6tByKy6IoYU7xiOxRj3CH-mxJwuyk
+id: paragraph.timeline_item.field_organization
+field_name: field_organization
+entity_type: paragraph
+bundle: timeline_item
+label: Organizace
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

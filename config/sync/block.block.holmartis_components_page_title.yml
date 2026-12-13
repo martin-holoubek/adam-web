@@ -1,0 +1,20 @@
+uuid: 287ceca3-af20-494e-b950-d87958cf3b70
+langcode: cs
+status: true
+dependencies:
+  theme:
+    - holmartis_components
+_core:
+  default_config_hash: Oh72CHUkp6cj6dbrXMK2hzCsM05w9cHVoD22rMLQUfk
+id: holmartis_components_page_title
+theme: holmartis_components
+region: content
+weight: -30
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Název stránky'
+  label_display: '0'
+  provider: core
+visibility: {  }

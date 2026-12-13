@@ -1,0 +1,18 @@
+uuid: 0df91e8c-8187-43b5-bc9f-33caa3bb807c
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.faq_item
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: swrUWH3Fn0bJ3j86hmaRCgH2k4NJeC_HWoYhMmzev7A
+id: paragraph.faq_item
+target_entity_type_id: paragraph
+target_bundle: faq_item
+default_langcode: site_default
+language_alterable: false

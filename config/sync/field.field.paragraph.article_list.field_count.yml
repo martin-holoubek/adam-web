@@ -1,0 +1,27 @@
+uuid: e7a393e4-ad12-4b2a-a0eb-d10df29d3a71
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_count
+    - paragraphs.paragraphs_type.article_list
+_core:
+  default_config_hash: aLjFtg3_FNr8efMszYuTYMnXCxdOiTIbpxs2EDBk8ek
+id: paragraph.article_list.field_count
+field_name: field_count
+entity_type: paragraph
+bundle: article_list
+label: 'Počet článků'
+description: 'Kolik nejnovějších článků ukázat, např. 3 na úvodní stránce; 0 = všechny, po deseti na stránku.'
+required: true
+translatable: false
+default_value:
+  -
+    value: 3
+default_value_callback: ''
+settings:
+  min: 0
+  max: 50
+  prefix: ''
+  suffix: ''
+field_type: integer

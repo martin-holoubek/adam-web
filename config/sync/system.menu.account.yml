@@ -1,0 +1,10 @@
+uuid: 318f2b3e-c3e3-4ba1-83a6-708f86ecf090
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: M_Bh81osDyUQ4wV0GgU_NdBNqkzM87sLxjaCdFj9mnw
+id: account
+label: 'Menu uživatelského účtu'
+description: 'Odkazy týkající se aktivního uživatelského účtu'
+locked: true

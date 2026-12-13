@@ -1,0 +1,56 @@
+uuid: 8e822a63-f820-4663-82df-d16b45146273
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.card.field_heading
+    - field.field.paragraph.card.field_icon
+    - field.field.paragraph.card.field_link
+    - field.field.paragraph.card.field_text
+    - paragraphs.paragraphs_type.card
+  module:
+    - link
+    - options
+_core:
+  default_config_hash: k62orI8HhFt_WJhXEX_QzuPAtbrk1tOCoZQWu6ibPIM
+id: paragraph.card.default
+targetEntityType: paragraph
+bundle: card
+mode: default
+content:
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_icon:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

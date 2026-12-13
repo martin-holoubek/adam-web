@@ -1,0 +1,14 @@
+uuid: ed9e2006-ca75-41fb-92dc-b83043b171ea
+langcode: cs
+status: true
+dependencies:
+  config:
+    - user.role.content_editor
+  module:
+    - user
+id: user_add_role_action.content_editor
+label: 'Přidat vybraným uživatelům roli Content editor'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: content_editor

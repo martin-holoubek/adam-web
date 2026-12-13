@@ -1,0 +1,13 @@
+uuid: 4ae313e9-9b28-4a12-bc55-5dd0f8945faa
+langcode: cs
+status: false
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: dTfAUHooYV0uOVPO3saGpgv-c5PppJXDwxvwRTJOycM
+id: media.full
+label: 'Plný obsah'
+description: ''
+targetEntityType: media
+cache: true

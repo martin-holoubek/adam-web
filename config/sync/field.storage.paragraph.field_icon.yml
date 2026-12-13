@@ -1,0 +1,80 @@
+uuid: 30a8c90d-9381-4320-adfd-a1f88144e227
+langcode: cs
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: VUpT6-9kTj1gkXUiY0rzrP-LpTsQqVa3URLRo1Woc2A
+id: paragraph.field_icon
+field_name: field_icon
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: globe
+      label: Globe
+    -
+      value: cart
+      label: Cart
+    -
+      value: plug
+      label: Plug
+    -
+      value: code
+      label: Code
+    -
+      value: users
+      label: Users
+    -
+      value: train
+      label: Train
+    -
+      value: tv
+      label: TV
+    -
+      value: health
+      label: Health
+    -
+      value: chart
+      label: Chart
+    -
+      value: calendar
+      label: Calendar
+    -
+      value: edit
+      label: Edit
+    -
+      value: languages
+      label: Languages
+    -
+      value: gauge
+      label: Gauge
+    -
+      value: search
+      label: Search
+    -
+      value: shield
+      label: Shield
+    -
+      value: document
+      label: Document
+    -
+      value: layers
+      label: Layers
+    -
+      value: server
+      label: Server
+    -
+      value: spark
+      label: Jiskra
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

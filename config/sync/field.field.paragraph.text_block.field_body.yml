@@ -1,0 +1,26 @@
+uuid: bf4d608c-1949-4160-b710-f58f4763a5ca
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_body
+    - filter.format.simple_text
+    - paragraphs.paragraphs_type.text_block
+  module:
+    - text
+_core:
+  default_config_hash: H4w0zYs7zYRUqf6VBqyofAk_eLtKjNGwPOHKHOt_f_U
+id: paragraph.text_block.field_body
+field_name: field_body
+entity_type: paragraph
+bundle: text_block
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_text
+field_type: text_long

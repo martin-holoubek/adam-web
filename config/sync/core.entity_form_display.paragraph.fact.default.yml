@@ -1,0 +1,34 @@
+uuid: 6ac60a73-2964-4d1b-bbe1-d1704fc10176
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fact.field_label
+    - field.field.paragraph.fact.field_value
+    - paragraphs.paragraphs_type.fact
+_core:
+  default_config_hash: tl1O8ns6xJ6LL8SxPFlbEdvXN8dQC0uZBj3T6B56jl4
+id: paragraph.fact.default
+targetEntityType: paragraph
+bundle: fact
+mode: default
+content:
+  field_label:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_value:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

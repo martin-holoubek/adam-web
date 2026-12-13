@@ -1,0 +1,21 @@
+uuid: 40dfd76c-4ef7-43f0-ace3-cd1409707026
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: qwqGdGH8mXR3g1WZaSNAuTDD7sqXus9V8g_whIkd0LQ
+id: paragraph.field_lead
+field_name: field_lead
+entity_type: paragraph
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

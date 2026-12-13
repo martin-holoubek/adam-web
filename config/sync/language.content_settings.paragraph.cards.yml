@@ -1,0 +1,18 @@
+uuid: c98bd593-2065-468e-bc00-7c1e1c9fc30c
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.cards
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: u6o6xeGt_riroKEvSGACIBu1-n45uq8iJz1cjjMpyy0
+id: paragraph.cards
+target_entity_type_id: paragraph
+target_bundle: cards
+default_langcode: site_default
+language_alterable: false

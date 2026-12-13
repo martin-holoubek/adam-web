@@ -1,0 +1,20 @@
+uuid: cdeae74b-e579-4f6b-a720-9e9c00d48ef8
+langcode: cs
+status: true
+dependencies:
+  theme:
+    - holmartis_ink
+id: holmartis_ink_primary_local_tasks
+theme: holmartis_ink
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Hlavní záložky'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

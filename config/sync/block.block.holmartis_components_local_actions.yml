@@ -1,0 +1,20 @@
+uuid: d2189fef-043f-4d39-afcf-4954a834688e
+langcode: cs
+status: true
+dependencies:
+  theme:
+    - holmartis_components
+_core:
+  default_config_hash: ABoKnlk20KHqZRw_2Qr4EvaFvH4lnQ2nuhunHeE1JIU
+id: holmartis_components_local_actions
+theme: holmartis_components
+region: content
+weight: -10
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

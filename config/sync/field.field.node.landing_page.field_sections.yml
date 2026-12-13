@@ -1,0 +1,45 @@
+uuid: 253418e1-6336-4485-9ed4-efd88b066cfd
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_sections
+    - node.type.landing_page
+    - paragraphs.paragraphs_type.article_list
+    - paragraphs.paragraphs_type.cards
+    - paragraphs.paragraphs_type.contact
+    - paragraphs.paragraphs_type.cta
+    - paragraphs.paragraphs_type.facts
+    - paragraphs.paragraphs_type.faq
+    - paragraphs.paragraphs_type.hero
+    - paragraphs.paragraphs_type.text_block
+    - paragraphs.paragraphs_type.timeline
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: c_Rwvdb_ikficQTi-KwP1Xm46L4CZ3OQu1AgAoZ8k6E
+id: node.landing_page.field_sections
+field_name: field_sections
+entity_type: node
+bundle: landing_page
+label: Sekce
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero: hero
+      facts: facts
+      cards: cards
+      timeline: timeline
+      text_block: text_block
+      faq: faq
+      cta: cta
+      contact: contact
+      article_list: article_list
+    negate: 0
+field_type: entity_reference_revisions

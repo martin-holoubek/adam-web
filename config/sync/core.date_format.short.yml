@@ -1,0 +1,10 @@
+uuid: 6a803602-12f0-42a3-8e50-1fbd6d6414d6
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: SAeixlV7Djy_Ggv_1P95TiqD4KUihA5icvU521tA84Y
+id: short
+label: 'Výchozí krátký formát data'
+locked: false
+pattern: 'j M Y - H:i'

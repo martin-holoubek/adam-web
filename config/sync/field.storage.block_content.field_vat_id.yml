@@ -1,0 +1,23 @@
+uuid: 72f2191a-e1a4-40ff-88af-e6ddf1d3ac4b
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+_core:
+  default_config_hash: XtqFzMbSm9ZmXQ4Wi4l5qfxv0abLLq_nyHaunGVRKio
+id: block_content.field_vat_id
+field_name: field_vat_id
+entity_type: block_content
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

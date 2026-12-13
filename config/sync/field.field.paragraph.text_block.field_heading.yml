@@ -1,0 +1,21 @@
+uuid: f39b6670-3161-442e-ba7e-2850d7be8320
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.text_block
+_core:
+  default_config_hash: YYSToEbEXL5C_Z7mCU_qDFRMIcd9gOy9FM78asD9QYA
+id: paragraph.text_block.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: text_block
+label: Nadpis
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

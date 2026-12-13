@@ -1,0 +1,21 @@
+uuid: 3416b9fd-9c32-4a36-b4d4-251b6d78bacf
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+_core:
+  default_config_hash: QB-tYkfQdV1Prbt5oljSOIuOB0GbexniTP1X8fBTLIA
+id: block_content.field_address
+field_name: field_address
+entity_type: block_content
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

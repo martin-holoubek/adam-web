@@ -1,0 +1,20 @@
+uuid: 48f7d37a-7851-4c83-b618-1c808c59376e
+langcode: cs
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - holmartis_ink
+id: holmartis_ink_content
+theme: holmartis_ink
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Obsah hlavní stránky'
+  label_display: '0'
+  provider: system
+visibility: {  }

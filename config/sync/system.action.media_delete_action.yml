@@ -1,0 +1,13 @@
+uuid: 32452800-0217-4f12-bec8-955537a3338e
+langcode: cs
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: FrZy1tmuXJcOxhXlBoI1Hsnen5TT-9OCC1iolWH84go
+id: media_delete_action
+label: 'Smazat média'
+type: media
+plugin: 'entity:delete_action:media'
+configuration: {  }

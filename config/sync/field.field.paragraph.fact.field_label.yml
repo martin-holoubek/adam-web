@@ -1,0 +1,21 @@
+uuid: e54d817f-ced9-4a6e-b2c5-2fda8490453a
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_label
+    - paragraphs.paragraphs_type.fact
+_core:
+  default_config_hash: ccah6lZeXxBeRDz34SwL4so-cs5gwCteiIxwUVVe-3g
+id: paragraph.fact.field_label
+field_name: field_label
+entity_type: paragraph
+bundle: fact
+label: Popisek
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

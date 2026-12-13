@@ -1,0 +1,21 @@
+uuid: 5a952eda-458f-4b04-9da9-b7a130e393ef
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+_core:
+  default_config_hash: wPuoODcDedtld2uXCQy7QLALG5jch_dh9Bomsp7NwLI
+id: block_content.field_github
+field_name: field_github
+entity_type: block_content
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

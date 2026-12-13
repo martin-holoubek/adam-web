@@ -1,0 +1,21 @@
+uuid: c0fff478-7f1a-4a59-b4cf-8727429179cb
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_summary
+    - node.type.article
+_core:
+  default_config_hash: 7vHH0O9ct-AM0UE7WKqWSV9f2WsZhNsbkYYA_gHn7AA
+id: node.article.field_summary
+field_name: field_summary
+entity_type: node
+bundle: article
+label: Shrnutí
+description: 'Dvě až tři věty do přehledů článků; zároveň popis pro vyhledávače.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,39 @@
+uuid: 226a90af-73dd-41c0-94c0-ee5d6b80b249
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.article_text
+  module:
+    - ckeditor5
+_core:
+  default_config_hash: bITQOkb3-v80AMKUzlVWDhjaOrSfsqF7zqPSpgRlCu8
+format: article_text
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - heading
+      - '|'
+      - bold
+      - italic
+      - '|'
+      - link
+      - '|'
+      - bulletedList
+      - numberedList
+      - blockQuote
+  plugins:
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+    ckeditor5_list:
+      properties:
+        reversed: false
+        startIndex: false
+        styles: false
+      multiBlock: true
+image_upload:
+  status: false

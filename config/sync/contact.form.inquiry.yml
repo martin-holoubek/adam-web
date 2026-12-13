@@ -1,0 +1,12 @@
+uuid: a4e020eb-6655-4c2c-99da-a03e9fd98827
+langcode: cs
+status: true
+dependencies: {  }
+id: inquiry
+label: Zpráva
+recipients:
+  - adam@holoubek.com
+reply: ''
+weight: 0
+message: 'Děkuji za zprávu, ozvu se co nejdřív.'
+redirect: null

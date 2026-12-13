@@ -1,0 +1,176 @@
+uuid: 71c770be-c70a-4551-871d-d131fd9f475c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.field.block_content.site_info.field_address
+    - field.field.block_content.site_info.field_affiliation
+    - field.field.block_content.site_info.field_availability
+    - field.field.block_content.site_info.field_company_id
+    - field.field.block_content.site_info.field_cv
+    - field.field.block_content.site_info.field_cv_label
+    - field.field.block_content.site_info.field_email
+    - field.field.block_content.site_info.field_footer_note
+    - field.field.block_content.site_info.field_founder
+    - field.field.block_content.site_info.field_github
+    - field.field.block_content.site_info.field_job_title
+    - field.field.block_content.site_info.field_linkedin
+    - field.field.block_content.site_info.field_locality
+    - field.field.block_content.site_info.field_logo
+    - field.field.block_content.site_info.field_name
+    - field.field.block_content.site_info.field_phone
+    - field.field.block_content.site_info.field_registry_note
+    - field.field.block_content.site_info.field_tagline
+    - field.field.block_content.site_info.field_vat_id
+  module:
+    - link
+_core:
+  default_config_hash: f5vk4uU4zlpZNdnfbfuoNmCamgIHDZRaLh1iaUUJgIo
+id: block_content.site_info.default
+targetEntityType: block_content
+bundle: site_info
+mode: default
+content:
+  field_address:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_availability:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_company_id:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_cv:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_cv_label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_email:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_footer_note:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_github:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_job_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_linkedin:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_locality:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_phone:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_registry_note:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_tagline:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_affiliation: true
+  field_founder: true
+  field_logo: true
+  field_vat_id: true
+  langcode: true

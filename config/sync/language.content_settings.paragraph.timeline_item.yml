@@ -1,0 +1,18 @@
+uuid: 9295f388-419c-4b86-9359-2d344952d3b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.timeline_item
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: t-ikXBlfhkXS8gsxmsaBufdjk28rI_di7aGwudxXeRw
+id: paragraph.timeline_item
+target_entity_type_id: paragraph
+target_bundle: timeline_item
+default_langcode: site_default
+language_alterable: false

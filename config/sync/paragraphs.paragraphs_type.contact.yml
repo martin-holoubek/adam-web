@@ -1,0 +1,12 @@
+uuid: 6bf4b13b-aa18-4231-aa91-e21ba60b6083
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: I-7HJAV9ojOKXalN-NvZSN8wEP3sZ6IuHJvMgcDOTZc
+id: contact
+label: Kontakt
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

@@ -1,0 +1,25 @@
+uuid: 22414388-aede-412a-9065-453b9592d7a9
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_links
+    - paragraphs.paragraphs_type.cta
+  module:
+    - link
+_core:
+  default_config_hash: 1AqdASBOPHZT-oq7KqhwrqFN8P-Dfq_J9N08a2Mn0fQ
+id: paragraph.cta.field_links
+field_name: field_links
+entity_type: paragraph
+bundle: cta
+label: Tlačítka
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

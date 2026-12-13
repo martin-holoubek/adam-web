@@ -1,0 +1,13 @@
+uuid: 0e4a9287-bd12-4ece-9b8a-5f745cdf7e44
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: FzGHh47YDZ02uL--crE9JbvN89rY2exx3-mAACR6y0U
+name: Článek
+type: article
+description: 'Text do rubriky Píšu: shrnutí, text, štítky, obrázek a zdroje.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

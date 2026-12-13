@@ -1,0 +1,21 @@
+uuid: 8eef739e-6115-47cb-bf59-1dc709e6c902
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_note
+    - paragraphs.paragraphs_type.hero
+_core:
+  default_config_hash: EQBOTa3doAWDvpmD5ULiMjfAEPRpqe45CYx0g--xz2g
+id: paragraph.hero.field_note
+field_name: field_note
+entity_type: paragraph
+bundle: hero
+label: 'Poznámka (dostupnost)'
+description: 'Nepovinné. Krátká poznámka, např. dostupnost pro nové projekty.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,21 @@
+uuid: fd0dabcd-3ac9-4e78-b2c2-0afbdb394b42
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_job_title
+_core:
+  default_config_hash: vQoRMN36pe4CPBmiHxmF5LgTijT-Ig58J2zZHQq_uOU
+id: block_content.site_info.field_job_title
+field_name: field_job_title
+entity_type: block_content
+bundle: site_info
+label: Profese
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

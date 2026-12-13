@@ -1,0 +1,40 @@
+uuid: bab5cd7c-0597-4f17-b9cd-ac42e401514e
+langcode: cs
+status: true
+dependencies:
+  module:
+    - holmartis_typography
+_core:
+  default_config_hash: G41MlGHUxHgejeKMlXFJWo_nBIcNanYV9eDAqRxTONk
+name: Článek
+format: article_text
+weight: -4
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<br> <p> <h2> <h3> <h4> <strong> <em> <a href> <ul> <ol> <li> <blockquote>'
+      filter_html_help: false
+      filter_html_nofollow: false
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: true
+    weight: 0
+    settings:
+      filter_url_length: 72
+  holmartis_typography_nbsp:
+    id: holmartis_typography_nbsp
+    provider: holmartis_typography
+    status: true
+    weight: 20
+    settings: {  }

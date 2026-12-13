@@ -1,0 +1,18 @@
+uuid: 49a98a2f-8703-4589-a0bd-be542f6722be
+langcode: en
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.cta
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+_core:
+  default_config_hash: OgztMpdrprZLylARH4i6EUxrzIiJHAHAguTO54rnkn0
+id: paragraph.cta
+target_entity_type_id: paragraph
+target_bundle: cta
+default_langcode: site_default
+language_alterable: false

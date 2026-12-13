@@ -1,0 +1,21 @@
+uuid: e88571df-0b22-46b6-a42e-d2b918be0c8b
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - paragraphs.paragraphs_type.text_block
+_core:
+  default_config_hash: KCziDQQBCil2hNA7D8dm7-m4dHkRY60V3ECmYETaChA
+id: paragraph.text_block.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: text_block
+label: Úvod
+description: 'Nepovinné. Úvodní odstavec pod nadpisem.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

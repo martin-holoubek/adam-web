@@ -1,0 +1,17 @@
+uuid: d900205d-e882-443a-ac8b-1a3e2d7d96a0
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: oxltIIwQs1zffq2_v3eOkGw8W3MIEooVIR1c35BGVsw
+id: node__article
+label: 'Obsah: Článek'
+tags:
+  description: '[node:field_summary]'
+  og_type: article
+  og_image: '[node:field_media:entity:field_media_image:entity:url]'
+  og_image_width: '[node:field_media:entity:field_media_image:width]'
+  og_image_height: '[node:field_media:entity:field_media_image:height]'
+  og_image_alt: '[node:field_media:entity:field_media_image:alt]'
+  article_published_time: '[node:created:html_datetime]'
+  article_modified_time: '[node:changed:html_datetime]'

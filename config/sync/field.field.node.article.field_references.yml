@@ -1,0 +1,25 @@
+uuid: 3c3b07be-9096-46ee-8129-40208d9812cb
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_references
+    - node.type.article
+  module:
+    - link
+_core:
+  default_config_hash: bgrpnPb2RIzav8Y2nI7JYjQNTswYIW5tOjosi94WtrI
+id: node.article.field_references
+field_name: field_references
+entity_type: node
+bundle: article
+label: Zdroje
+description: 'Nepovinné. Zákony, rozsudky, články nebo knihy, ze kterých text vychází: název a odkaz.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 16
+field_type: link

@@ -1,0 +1,2 @@
+label: 'Number of articles'
+description: 'How many of the newest articles to show, e.g. 3 on the front page; 0 shows all of them, ten per page.'

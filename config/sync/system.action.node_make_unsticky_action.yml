@@ -1,0 +1,13 @@
+uuid: a2717c22-5bf6-4016-a5be-17aed8c63b93
+langcode: cs
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: lDM9mvIGAu8Sw8rt-uCO4Sr7yX5VPrDPxYcawkbKd6k
+id: node_make_unsticky_action
+label: 'Zrušit přilepení obsahu'
+type: node
+plugin: node_make_unsticky_action
+configuration: {  }

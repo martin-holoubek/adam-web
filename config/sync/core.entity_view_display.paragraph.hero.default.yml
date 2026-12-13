@@ -1,0 +1,97 @@
+uuid: d16e3d92-d569-4071-97b6-e3dddf069ed5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero.field_anchor
+    - field.field.paragraph.hero.field_heading
+    - field.field.paragraph.hero.field_items
+    - field.field.paragraph.hero.field_kicker
+    - field.field.paragraph.hero.field_lead
+    - field.field.paragraph.hero.field_links
+    - field.field.paragraph.hero.field_media
+    - field.field.paragraph.hero.field_note
+    - paragraphs.paragraphs_type.hero
+  module:
+    - entity_reference_revisions
+    - link
+_core:
+  default_config_hash: cnrWXv1-Z5jZ-Brn8PysTwezMcxdCmQ9gLqCCJzL2Ik
+id: paragraph.hero.default
+targetEntityType: paragraph
+bundle: hero
+mode: default
+content:
+  field_anchor:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_kicker:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_lead:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_links:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_media:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_note:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden: {  }

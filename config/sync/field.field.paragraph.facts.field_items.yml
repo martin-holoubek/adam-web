@@ -1,0 +1,29 @@
+uuid: 7729465f-5941-495f-a85c-e21818736d5a
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.fact
+    - paragraphs.paragraphs_type.facts
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: DBT9ulN7T7Yyg-gGE7eJFG4QryEXAT-UAyVePNtgaWQ
+id: paragraph.facts.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: facts
+label: Údaje
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      fact: fact
+    negate: 0
+field_type: entity_reference_revisions

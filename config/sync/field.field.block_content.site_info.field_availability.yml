@@ -1,0 +1,21 @@
+uuid: 7bb14a2b-4553-4bfc-b72b-2cc53ffc6c85
+langcode: cs
+status: true
+dependencies:
+  config:
+    - block_content.type.site_info
+    - field.storage.block_content.field_availability
+_core:
+  default_config_hash: '-IIR2zTuXUQjRgbHrs1eMZ5pUyHv4f7UHuBYnBlqnVI'
+id: block_content.site_info.field_availability
+field_name: field_availability
+entity_type: block_content
+bundle: site_info
+label: Dostupnost
+description: 'Nepovinné. Dostupnost pro nové projekty, např. „Volný od března“.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

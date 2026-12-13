@@ -1,0 +1,34 @@
+uuid: c2368a58-34a9-48a7-b801-89b62c2cb5a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fact.field_label
+    - field.field.paragraph.fact.field_value
+    - paragraphs.paragraphs_type.fact
+_core:
+  default_config_hash: 9ht0zeAJ1sY7eNsc4WfKVHFcGrNoSVLLfSXget5lM4U
+id: paragraph.fact.default
+targetEntityType: paragraph
+bundle: fact
+mode: default
+content:
+  field_label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_value:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

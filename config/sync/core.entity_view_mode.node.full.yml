@@ -1,0 +1,13 @@
+uuid: 0fcae496-36f5-4180-abcf-e8a5a1b4ef65
+langcode: cs
+status: false
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: QJ2aZ1xfVf59aq6Pz5X7fyUOa2HxuCoTwQ_RQjoulAU
+id: node.full
+label: 'Plný obsah'
+description: ''
+targetEntityType: node
+cache: true

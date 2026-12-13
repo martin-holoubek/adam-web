@@ -1,0 +1,23 @@
+uuid: ddbec41c-f6b6-4971-a28d-9c662b985e83
+langcode: cs
+status: true
+dependencies:
+  config:
+    - contact.form.inquiry
+    - field.storage.contact_message.field_topic
+  module:
+    - options
+id: contact_message.inquiry.field_topic
+field_name: field_topic
+entity_type: contact_message
+bundle: inquiry
+label: Téma
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: general
+default_value_callback: ''
+settings: {  }
+field_type: list_string

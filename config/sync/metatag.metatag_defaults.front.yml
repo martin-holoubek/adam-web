@@ -1,0 +1,11 @@
+uuid: 4ec8f081-4405-4f68-86eb-816cb77c0d0b
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: CvHAK-kLuwqNbA6IVRwzP3lTNNAkcZtU_ztyiKx2qcI
+id: front
+label: 'Titulní stránka'
+tags:
+  canonical_url: '[site:url]'
+  og_url: '[site:url]'

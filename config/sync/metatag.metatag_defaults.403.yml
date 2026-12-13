@@ -1,0 +1,11 @@
+uuid: dc364486-f7d5-41f3-8f32-247951f3f245
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: LvxVjof3cIMtLiLuTX7RwrzDMkzztGz8snF66lipmZw
+id: '403'
+label: '403 access denied'
+tags:
+  canonical_url: '<none>'
+  shortlink: '<none>'

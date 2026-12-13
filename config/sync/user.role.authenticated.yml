@@ -1,0 +1,18 @@
+uuid: b5754240-4a27-4921-a218-fad438a39202
+langcode: cs
+status: true
+dependencies:
+  module:
+    - contact
+    - media
+    - system
+_core:
+  default_config_hash: dJ0L2DNSj5q6XVZAGsuVDpJTh5UeYkIPwKrUOOpr8YI
+id: authenticated
+label: 'Přihlášený uživatel'
+weight: 1
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access site-wide contact form'
+  - 'view media'

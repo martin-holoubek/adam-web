@@ -1,0 +1,29 @@
+uuid: 35325856-8aa5-4990-8431-eddf75b7aa34
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.card
+    - paragraphs.paragraphs_type.cards
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: 47Mn0YZintET7ulKLPYDBS880ll7GH6_ysE28d3oSp0
+id: paragraph.cards.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: cards
+label: Karty
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      card: card
+    negate: 0
+field_type: entity_reference_revisions

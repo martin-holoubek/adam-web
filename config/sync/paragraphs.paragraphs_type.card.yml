@@ -1,0 +1,12 @@
+uuid: 02e20442-1837-4dd5-9e50-ff44992da1aa
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: JI48r_uYv5qZKJPmS1lpRrazASDcrJReBF9TMVTI_3Q
+id: card
+label: Karta
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

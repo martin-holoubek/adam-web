@@ -1,0 +1,4 @@
+settings:
+  allowed_values:
+    18:
+      label: Spark

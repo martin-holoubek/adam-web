@@ -1,0 +1,21 @@
+uuid: b1a3fcca-2014-4d70-bc67-997d7945a4f6
+langcode: cs
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.timeline_item
+_core:
+  default_config_hash: cSR0smA6W5p4rWmhgIAmGNxOsNWY_0qJ9rMIojvOHVQ
+id: paragraph.timeline_item.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: timeline_item
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

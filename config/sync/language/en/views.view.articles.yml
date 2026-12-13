@@ -1,0 +1,39 @@
+label: Articles
+description: 'Lists of articles, newest first: the sections "Articles" of landing pages and a feed.'
+display:
+  default:
+    display_title: Default
+    display_options:
+      title: Articles
+      pager:
+        options:
+          tags:
+            next: 'Next ›'
+            previous: '‹ Previous'
+            first: '« First'
+            last: 'Last »'
+          expose:
+            items_per_page_label: 'Items per page'
+            items_per_page_options_all_label: '- All -'
+            offset_label: Offset
+      exposed_form:
+        options:
+          submit_button: Apply
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      arguments:
+        field_tags_target_id:
+          exception:
+            title: All
+  embed_all:
+    display_title: 'All articles'
+    display_options:
+      display_description: 'All articles, ten per page.'
+  embed_latest:
+    display_title: 'Newest articles'
+    display_options:
+      display_description: 'The newest articles; the section sets how many.'
+  feed_1:
+    display_title: Feed

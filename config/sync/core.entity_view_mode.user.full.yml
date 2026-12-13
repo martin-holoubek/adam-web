@@ -1,0 +1,13 @@
+uuid: c324c48f-dd40-48c5-88d1-f13f6d39634e
+langcode: cs
+status: false
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: ZbXunWS_xAvMZXFfinyvClDAb_RCVLt7gAzE3v16E-Q
+id: user.full
+label: 'Uživatelský účet'
+description: ''
+targetEntityType: user
+cache: true

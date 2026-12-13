@@ -1,0 +1,13 @@
+uuid: 291b638f-c6d5-4de7-bd86-2584c09f188c
+langcode: cs
+status: true
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: 1TFiplNN7Wmj_DtVLLLP-NLPYpZJdAswKY-vTrYgFyo
+id: user.register
+label: Registrovat
+description: null
+targetEntityType: user
+cache: true

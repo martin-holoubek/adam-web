@@ -1,0 +1,9 @@
+uuid: e76d8447-7b55-49c8-b7bf-f885cc485f45
+langcode: cs
+status: true
+dependencies: {  }
+id: cs
+label: Čeština
+direction: ltr
+weight: 0
+locked: false

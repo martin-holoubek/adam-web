@@ -1,0 +1,11 @@
+uuid: 17433c75-5330-4fd6-90e0-14a1b4901e94
+langcode: cs
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: BU2JbB2wk_nokU9pLjaiDFj2Vr5r4O-W2CTcEJVmlgw
+name: Štítky
+vid: tags
+description: 'Témata článků; každý štítek má stránku se svými články.'
+weight: 0
+new_revision: false
