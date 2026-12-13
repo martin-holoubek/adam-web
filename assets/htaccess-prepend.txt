@@ -1,0 +1,33 @@
+# Adam Holoubek – personal website – canonical address https://adam.holoubek.com (or https://www.adam.holoubek.com,
+# decided at the first deployment). Prepended to web/.htaccess by Composer scaffold
+# (composer.json, extra.drupal-scaffold.file-mapping) – edit this file, not web/.htaccess.
+<IfModule mod_headers.c>
+  # do not advertise the CMS, PHP and their versions (normal and error responses)
+  Header unset X-Generator
+  Header always unset X-Generator
+  Header unset X-Powered-By
+  Header always unset X-Powered-By
+  # security headers; HSTS only over HTTPS and without includeSubDomains (subdomains may run elsewhere)
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+</IfModule>
+<IfModule mod_filter.c>
+  <IfModule mod_deflate.c>
+    # compress SVG and JSON like HTML, CSS and JS – common server configurations leave these types
+    # out; an already compressed response is not compressed again
+    AddOutputFilterByType DEFLATE image/svg+xml application/json application/ld+json application/manifest+json application/xml
+  </IfModule>
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+  # the Symfony runtime entry point of the scaffold is not meant to be requested directly
+  RewriteRule ^autoload_runtime\.php$ - [F]
+  # http:// → https:// on the production domain (a proxy in front of Apache may report HTTPS in
+  # X-Forwarded-Proto); the choice between www and the bare domain is added at the first deployment
+  RewriteCond %{HTTP_HOST} ^(www\.)?adam\.holoubek\.com$ [NC]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

@@ -1,0 +1,146 @@
+#!/bin/bash
+# Installs the Drupal site into the local Docker stack (destroys the local
+# database content). When exported configuration exists in config/sync, the
+# site is installed from it and "drush deploy" runs afterwards - exactly like
+# the first deployment of a new environment (deploy hooks create the initial
+# content). Otherwise a fresh "minimal" install in the default language
+# (cs) is created - the starting point for applying recipes.
+# Then the interface translations are imported. A site installed from
+# config/sync is compared with it three times: right after the installer
+# (translations of configuration missing from config/sync, while they can still
+# be exported), after drush deploy and after the interface translations. The
+# admin password is taken from .secrets/drupal_admin_password.
+#
+# Exit code 0 = installed (from config/sync: equal to it); 3 = only the
+# interface translations changed the configuration (drush locale:update
+# downloads them from localize.drupal.org, so a community translation published
+# since config/sync was exported does that for an unchanged commit too: export
+# and commit it); 1 = any other failure. Compatible with macOS /bin/bash 3.2.
+
+set -eu
+
+cd "$(dirname "$0")/../.."
+
+# Answers of the project (.copier-answers.yml) as shell literals; the commands in the container get
+# them as arguments ("$1" ...), never as a part of their shell code.
+admin_mail='admin@example.com'
+# shellcheck disable=SC2016 # text, whatever it looks like
+site_name='Adam Holoubek – personal website'
+
+if [ -f config/sync/core.extension.yml ]; then
+	echo "Installing from configuration in config/sync ..."
+	# shellcheck disable=SC2016 # expanded by sh in the container
+	docker compose exec -T web sh -c 'drush site:install --existing-config --yes --account-name=admin --account-mail="$1" --account-pass="$(cat /run/secrets/drupal_admin_password)"' \
+		sh "$admin_mail"
+	# The installer imports the interface translations: a translation of a string that is also
+	# configuration goes into a language override of that configuration. The re-import below would
+	# delete an override that config/sync lacks (or the keys of one that config/sync lacks), and
+	# Drupal core (locale) then keeps the source text as a customised translation of those strings,
+	# which "drush locale:update" never replaces - the site would show them untranslated, and a
+	# deployment would do the same on the server. Stop while the overrides still hold the
+	# translations of the .po files, so that they can be exported as they are.
+	# shellcheck disable=SC2016 # PHP code in single quotes is not shell code.
+	php='$comparer = new \Drupal\Core\Config\StorageComparer(\Drupal::service("config.storage.sync"), \Drupal::service("config.storage"));
+$comparer->createChangelist();
+foreach ($comparer->getAllCollectionNames() as $collection) {
+  if (str_starts_with($collection, "language.")) {
+    foreach (["delete", "update"] as $operation) {
+      foreach ($comparer->getChangelist($operation, $collection) as $name) {
+        echo "  ", substr($collection, strlen("language.")), " ", $name, "\n";
+      }
+    }
+  }
+}'
+	if ! untracked=$(docker compose exec -T web drush php:eval "$php"); then
+		echo "ERROR: the translations of the configuration could not be compared with config/sync." >&2
+		exit 1
+	fi
+	if [ -n "$untracked" ]; then
+		echo "ERROR: the interface translations translated configuration that config/sync does not contain" >&2
+		echo "(language, configuration):" >&2
+		printf '%s\n' "$untracked" >&2
+		echo "Export it now - the site holds the translations of the .po files - and commit it:" >&2
+		echo "  docker compose exec web drush config:export --yes" >&2
+		echo "  then keep only the files above in config/sync/language/ (git diff; git checkout the rest)" >&2
+		echo "and run docker/bin/site-install again (deploy/README.md, Interface translations)." >&2
+		exit 1
+	fi
+	# Hooks that run while the configuration is imported may adjust some of it
+	# (e.g. language prefixes); re-import so the site matches git exactly.
+	docker compose exec -T web drush config:import --yes
+	echo "Running drush deploy (database updates, configuration, deploy hooks) ..."
+	docker compose exec -T web drush deploy --yes
+	# Before the interface translations the site must equal config/sync: a difference now comes
+	# from the project (e.g. a deploy hook that changes configuration), never from a translation.
+	if ! drift=$(docker compose exec -T web drush config:status --format=list 2>/dev/null); then
+		echo "ERROR: drush config:status failed - the configuration could not be compared with config/sync." >&2
+		exit 1
+	fi
+	if [ -n "$drift" ]; then
+		echo "ERROR: after drush deploy, before the interface translations, the configuration differs from config/sync:" >&2
+		printf '%s\n' "$drift" | sed -e '/^$/d' -e 's/^/  /' >&2
+		echo "The install, the re-import or drush deploy (database updates, deploy hooks) changed it: fix the cause," >&2
+		echo "or export and commit the change if it is intended (docker compose exec web drush config:export --yes)." >&2
+		exit 1
+	fi
+else
+	echo "No exported configuration - fresh minimal install (cs) ..."
+	# shellcheck disable=SC2016 # expanded by sh in the container
+	docker compose exec -T web sh -c 'drush site:install minimal --yes --locale="$1" --site-name="$2" --site-mail="$3" --account-name=admin --account-mail="$3" --account-pass="$(cat /run/secrets/drupal_admin_password)"' \
+		sh 'cs' "$site_name" "$admin_mail"
+fi
+
+# The installer appends credentials to settings.php when it considers the
+# settings incomplete (e.g. missing config/sync). That file is in git.
+if grep -Eq "databases\['default'\]|'password'" web/sites/default/settings.php; then
+	echo "ERROR: the installer wrote credentials into web/sites/default/settings.php - do not commit it." >&2
+	exit 1
+fi
+
+translated=0
+if docker compose exec -T web drush pm:list --status=enabled --type=module --field=name | grep -qx locale; then
+	translated=1
+	echo "Importing interface translations ..."
+	docker compose exec -T web drush locale:check
+	docker compose exec -T web drush locale:update
+fi
+
+docker compose exec -T web drush cache:rebuild
+
+# Drush runs as root; Apache (www-data) creates the CSS and JS aggregates and
+# the image derivatives in the public files. Docker Desktop lets it write
+# there anyway, Docker on Linux (and the CI) does not: every derivative would
+# end in HTTP 500.
+docker compose exec -T web sh -c 'mkdir -p web/sites/default/files && chown -R www-data:www-data web/sites/default/files'
+
+echo "Done: http://adam-web.localhost:9080/user/login (admin, password in .secrets/drupal_admin_password), or: docker compose exec web drush uli"
+
+# The site must match config/sync exactly, as after a deployment. A translation
+# of a string that is also configuration (e.g. the label of a view or a field)
+# is written into the active configuration of the default language by
+# "drush locale:update" - always check the configuration after it and export it.
+if [ -f config/sync/core.extension.yml ]; then
+	if ! drift=$(docker compose exec -T web drush config:status --format=list 2>/dev/null); then
+		echo "ERROR: drush config:status failed - the configuration could not be compared with config/sync." >&2
+		exit 1
+	fi
+	if [ -n "$drift" ] && [ "$translated" = 0 ]; then
+		echo "ERROR: after the install the active configuration differs from config/sync:" >&2
+		printf '%s\n' "$drift" | sed -e '/^$/d' -e 's/^/  /' >&2
+		exit 1
+	fi
+	if [ -n "$drift" ]; then
+		echo "ERROR: the interface translations (drush locale:update) changed configuration that config/sync holds:" >&2
+		printf '%s\n' "$drift" | sed -e '/^$/d' -e 's/^/  /' >&2
+		echo "They come from localize.drupal.org (and the .po files of the custom code): a community translation" >&2
+		echo "published since config/sync was exported changes it for an unchanged commit too, and a deployment would" >&2
+		echo "change the configuration on the server the same way. Export it, check that no translation equals the" >&2
+		echo "source text, and commit it: docker compose exec web drush config:export --yes (deploy/README.md," >&2
+		echo "Interface translations). The difference (config/sync -> active configuration, at most 200 lines):" >&2
+		# shellcheck disable=SC2016 # expanded by sh in the container
+		docker compose exec -T web sh -c 'dir=$(mktemp -d) && drush config:export --destination="$dir" --yes >/dev/null 2>&1 &&
+			diff -ru -x ".*" config/sync "$dir"; rm -rf "$dir"' 2>&1 | sed -n '1,200p' >&2 || true
+		exit 3
+	fi
+	echo "The configuration matches config/sync."
+fi

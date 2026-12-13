@@ -1,0 +1,20 @@
+# Static analysis of the custom code (vendor/bin/phpstan analyse), at level 8
+# (null safety) like the Holmartis Drupal packages.
+# phpstan-drupal and the deprecation rules are loaded by phpstan/extension-installer;
+# deprecations of "removed from drupal:12" show what blocks Drupal 12.
+parameters:
+  level: 8
+  paths:
+    - web/modules/custom
+    - web/themes/custom
+  fileExtensions:
+    - php
+    - module
+    - theme
+    - inc
+    - install
+  treatPhpDocTypesAsCertain: false
+  reportUnmatchedIgnoredErrors: false
+  ignoreErrors:
+    # As in Drupal core: render arrays and settings are untyped arrays.
+    - identifier: missingType.iterableValue

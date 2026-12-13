@@ -1,0 +1,26 @@
+# Not uploaded to the hosting (and never deleted there by rsync --delete). Files that exist only on
+# the server and must never be deleted: rsync-protect.txt.
+/.git/
+/.secrets/
+/.env
+/.env.*
+/docker/
+/deploy/tests/
+/compose.yaml
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+/web/libraries/
+/recipes/
+/web/sites/default/files/
+/web/sites/default/settings.local.php
+/web/sites/default/settings.docker.php
+/DEPLOYED_REVISION
+/DEPLOYING_REVISION
+/tmp/
+*.sql
+*.sql.gz
+.DS_Store
+/.github/

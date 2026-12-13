@@ -1,0 +1,12 @@
+{
+  "name": "site-check",
+  "private": true,
+  "description": "Browser checks of the local website for docker/bin/site-check: axe-core, screenshots and their comparison",
+  "type": "module",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.2",
+    "pngjs": "7.0.0"
+  }
+}

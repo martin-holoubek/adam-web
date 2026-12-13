@@ -1,0 +1,28 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: 91c164f
+_src_path: git@github.com:holmartis/template-drupal-stack.git
+admin_mail: admin@example.com
+composer_name: martin-holoubek/adam-web
+content_placeholder: '[DOPLNIT'
+copyright_holder: Adam Holoubek
+db_name: adam_web_dev
+deploy_dir: adam-web
+deploy_php: php8.5
+deploy_ssh_host: adam-web
+docker_project: adam-web
+languages:
+- cs
+- en
+local_host: adam-web.localhost
+packages_dir: ../../../HOLMARTIS/SourceCodes
+packages_glob: drupal-*
+port_db: 13314
+port_mail: 8033
+port_web: 9080
+production_domain: adam.holoubek.com
+project_description: 'Personal website of Adam Holoubek, a law student (Drupal 11):
+    adam.holoubek.com in Czech and English'
+project_license: proprietary
+project_name: Adam Holoubek – personal website
+related_sites:
+    https://holmartis.com: http://holmartis.localhost:8580

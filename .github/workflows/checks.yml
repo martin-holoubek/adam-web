@@ -1,0 +1,129 @@
+# Checks of every pull request and of main: the same commands as docker/bin/checks,
+# run in the local Docker stack (PHP 8.5, MariaDB), then a site installed from
+# config/sync exactly like a new environment, the smoke test, the site checks
+# (links, W3C, accessibility) and the tests of the deployment script.
+
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Code checks, tests and a clean install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # Compose mounts file secrets with the owner and mode of the checkout
+      # (runner user, 0600); Apache runs as www-data and could not read them,
+      # unlike on Docker Desktop. These secrets exist only for this run.
+      - name: Start the Docker stack
+        run: |
+          docker/bin/init-secrets
+          chmod 0644 .secrets/*
+          docker compose up --detach --build
+
+      # The checkout belongs to the runner user, the container runs as root:
+      # without this, Git (used by Composer) refuses the repository.
+      - name: Trust the checkout inside the container
+        run: docker compose exec -T web git config --global --add safe.directory /var/www/html
+
+      - name: Install the Composer dependencies
+        run: docker compose exec -T web composer install --no-interaction --no-progress
+
+      - name: Validate composer.json and audit the dependencies
+        run: |
+          docker compose exec -T web composer validate --strict --no-check-publish
+          # The advisories come over the network: retry a timeout, fail on findings.
+          for attempt in 1 2 3; do
+            docker compose exec -T web composer audit && break
+            [ "$attempt" -lt 3 ] || exit 1
+            sleep 15
+          done
+
+      - name: Coding standards
+        run: docker compose exec -T web vendor/bin/phpcs
+
+      # PHPStan fails without files, as in a new project.
+      - name: Static analysis
+        run: |
+          if find web/modules/custom web/themes/custom -type f \( -name '*.php' -o -name '*.module' -o -name '*.theme' \
+            -o -name '*.inc' -o -name '*.install' \) | grep -q .; then
+            docker compose exec -T web vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+          else
+            echo "No PHP code in web/modules/custom and web/themes/custom."
+          fi
+
+      # ESLint, Stylelint and CSpell with the configuration of Drupal core.
+      - name: Frontend and spelling checks
+        run: docker/bin/lint-frontend
+
+      # Functional tests install a site that the web server (www-data) serves:
+      # PHPUnit runs as www-data too, with the folders of the test sites (also
+      # public://simpletest) owned by it - the checkout belongs to the runner.
+      - name: Unit, kernel and functional tests
+        run: |
+          if find web/modules/custom -path '*/tests/*' -name '*Test.php' | grep -q .; then
+            docker compose exec -T web sh -c 'mkdir -p web/sites/simpletest web/sites/default/files/simpletest /tmp/phpunit &&
+              chown -R www-data:www-data web/sites/simpletest web/sites/default/files/simpletest /tmp/phpunit'
+            docker compose exec -T -u www-data -e SIMPLETEST_DB=sqlite://localhost//tmp/phpunit/test.sqlite \
+              -e SIMPLETEST_BASE_URL=http://localhost web vendor/bin/phpunit -c web/core web/modules/custom
+          else
+            echo "No tests in web/modules/custom."
+          fi
+
+      # Also hands the public files to the web server (on Linux, unlike Docker
+      # Desktop, Apache could not write the CSS, JS and image derivatives
+      # otherwise) and fails when the configuration differs from config/sync.
+      # Exit status 3: only the interface translations changed it. They come
+      # from localize.drupal.org, so a community translation published since
+      # config/sync was exported fails an unchanged commit too - reported as an
+      # error of its own, with what to do (deploy/README.md, Interface
+      # translations). It still fails the run: a deployment would change the
+      # configuration on the server the same way.
+      - name: Install the site from config/sync
+        run: |
+          status=0
+          docker/bin/site-install || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "::error title=New interface translations change the configuration::drush locale:update (translations from localize.drupal.org) changed configuration that config/sync holds - most likely a community translation published since config/sync was exported, not this change. Run docker/bin/site-install locally, export the configuration (docker compose exec web drush config:export --yes), check it and commit it; the difference is in the log above. See deploy/README.md, Interface translations."
+          fi
+          exit "$status"
+
+      - name: Smoke test
+        run: docker/bin/smoke-test
+
+      # Every page of the sitemap: links and SEO, Nu Html Checker, axe-core.
+      - name: Site checks
+        run: docker/bin/site-check
+
+      # deploy/deploy.sh against a simulated hosting, without network.
+      - name: Deployment script tests
+        run: deploy/tests/run.sh
+
+      - name: Logs of a failed run
+        if: failure()
+        run: |
+          cat tmp/site-check/*.txt 2>/dev/null || true
+          docker compose ps
+          docker compose logs --no-color --tail=200 web
+          docker compose exec -T web drush watchdog:show --count=30 || true
+
+      - name: Stop the Docker stack
+        if: always()
+        run: docker compose down --volumes

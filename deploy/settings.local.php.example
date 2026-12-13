@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Hosting settings – copy to web/sites/default/settings.local.php on the server and fill in.
+ * Never commit the filled file (it is in .gitignore). Values come from WebAdmin (database)
+ * and from `php -r 'echo bin2hex(random_bytes(32));'` (hash salt).
+ */
+
+$databases['default']['default'] = [
+  'driver' => 'mysql',
+  'database' => '',
+  'username' => '',
+  'password' => '',
+  'host' => 'localhost',
+  'port' => '3306',
+  'prefix' => '',
+  'collation' => 'utf8mb4_unicode_ci',
+  // Recommended by Drupal for MySQL/MariaDB (status report).
+  'init_commands' => [
+    'isolation_level' => 'SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED',
+  ],
+];
+
+$settings['hash_salt'] = '';
+
+// Production: no error output to visitors.
+$config['system.logging']['error_level'] = 'hide';
+
+// Private temporary folder of the site (created by deploy.sh), not the /tmp shared with other accounts.
+$settings['file_temp_path'] = dirname(DRUPAL_ROOT) . '/tmp';
+
+// Optional: e-mail for security update notifications (kept out of git).
+// $config['update.settings']['notification']['emails'] = ['<owner e-mail>'];
+
+// Only if the hosting terminates HTTPS in a proxy in front of Apache (canonical/hreflang would show http://):
+// $settings['reverse_proxy'] = TRUE;
+// $settings['reverse_proxy_addresses'] = ['<proxy IP from the hosting>'];

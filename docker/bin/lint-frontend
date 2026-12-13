@@ -1,0 +1,23 @@
+#!/bin/bash
+# Frontend and spelling checks of the custom modules and themes: ESLint
+# (JavaScript, YAML), Stylelint (CSS) and CSpell with the configuration, tool
+# versions and dictionaries of the site's Drupal core – the same checks as the
+# Holmartis Drupal packages and drupal.org GitLab CI (docker/lint/frontend.sh).
+#
+#   docker/bin/lint-frontend [extension ...]   (default: every custom extension)
+#
+# Runs in a throwaway Node container (nothing is installed on the computer);
+# the tools of core are installed once per core version into the Docker volume
+# holmartis-ci-node-cache, shared with the checks of the packages. Exit code 0 =
+# no finding. Compatible with macOS /bin/bash 3.2.
+
+set -u
+
+cd "$(dirname "$0")/../.." || exit 2
+
+if [ ! -f web/core/lib/Drupal.php ]; then
+	echo "No Drupal core in web/core: docker compose exec web composer install" >&2
+	exit 2
+fi
+exec docker run --rm -v "$PWD/web:/site/web:ro" -v "$PWD/docker/lint:/lint:ro" \
+	-v holmartis-ci-node-cache:/cache node:22.23.5-slim sh /lint/frontend.sh "$@"

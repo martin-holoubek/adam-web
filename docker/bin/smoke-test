@@ -1,0 +1,190 @@
+#!/bin/bash
+# Smoke test of the local Docker site: every language by its path prefix, the
+# sitemap (required; a sitemap index is followed), placeholders of missing
+# facts on the published pages (a warning only), the 404 page, host header
+# protection, blocked access to PHP files outside the front controller,
+# security headers, compression of SVG, an image derivative created by the web
+# server, configuration in sync with git, and the mail catcher.
+# Exit code 0 = all checks passed (warnings allowed). Compatible with macOS
+# /bin/bash 3.2.
+
+set -u
+
+cd "$(dirname "$0")/../.." || exit 2
+
+base=http://adam-web.localhost:9080
+failures=0
+
+pass() { printf 'PASS  %s\n' "$1"; }
+fail() { printf 'FAIL  %s\n' "$1"; failures=$((failures + 1)); }
+
+# The front page of every language: its path and language code.
+front_pages='/:cs /en:en'
+
+# Each language serves its home page with HTTP 200 and the right lang attribute.
+for pair in $front_pages; do
+	path="${pair%%:*}"
+	lang="${pair##*:}"
+	body=$(curl -s -w '\n%{http_code}' "$base$path")
+	code=$(printf '%s' "$body" | tail -n 1)
+	if [ "$code" = "200" ] && printf '%s' "$body" | grep -q "<html lang=\"$lang\""; then
+		pass "$path -> 200, lang=$lang"
+	else
+		fail "$path -> HTTP $code, expected 200 and lang=$lang"
+	fi
+done
+
+# The sitemap (every site has one) lists canonical URLs only: the front page as
+# "/", no /node/N paths. A sitemap index is followed; its sitemaps must be on
+# this site.
+locs() { grep -o '<loc>[^<]*</loc>' | sed -e 's#</*loc>##g' -e 's#&amp;#\&#g'; }
+sitemap=
+code=$(curl -s -o /dev/null -w '%{http_code}' "$base/sitemap.xml")
+if [ "$code" = "200" ]; then
+	sitemap=$(curl -s "$base/sitemap.xml")
+	if printf '%s' "$sitemap" | grep -q '<sitemapindex'; then
+		index=$sitemap
+		sitemap=
+		for loc in $(printf '%s' "$index" | locs); do
+			case "$loc" in
+				"$base"/*) sitemap="$sitemap$(curl -s "$loc")" ;;
+				*) fail "sitemap index: $loc is not on this site" ;;
+			esac
+		done
+	fi
+	if printf '%s' "$sitemap" | grep -q "<loc>$base/</loc>" && ! printf '%s' "$sitemap" | grep -q '/node/'; then
+		pass "sitemap lists canonical URLs"
+	else
+		fail "sitemap: no page, the front page not listed as /, or a /node/N path present"
+	fi
+else
+	fail "/sitemap.xml -> HTTP $code, expected 200 (a sitemap)"
+fi
+
+# Placeholders for facts still missing in the content (e.g. "[DOPLNIT: price]")
+# on the published pages - the pages of the sitemap, or without them the front
+# pages of the languages: a warning, not a failure (the owner fills them in
+# before launch).
+placeholder=${SMOKE_TEST_PLACEHOLDER:-'[DOPLNIT'}
+pages=$(printf '%s' "$sitemap" | locs | sort -u)
+if [ -z "$pages" ]; then
+	pages=$(for pair in $front_pages; do echo "$base${pair%%:*}"; done)
+fi
+placeholders=0
+placeholder_pages=0
+placeholder_list=
+for url in $pages; do
+	count=$(curl -s "$url" | grep -o -F -e "$placeholder" | wc -l | tr -d ' ')
+	if [ "$count" -gt 0 ]; then
+		placeholders=$((placeholders + count))
+		placeholder_pages=$((placeholder_pages + 1))
+		placeholder_list="$placeholder_list$(printf '      %3d  %s' "$count" "$url")
+"
+	fi
+done
+page_count=$(printf '%s\n' "$pages" | grep -c .)
+if [ "$placeholders" -eq 0 ]; then
+	pass "no placeholder \"$placeholder\" on $page_count published pages"
+else
+	printf 'WARN  %s placeholder(s) "%s" on %s of %s published pages:\n' "$placeholders" "$placeholder" "$placeholder_pages" "$page_count"
+	printf '%s' "$placeholder_list" | head -n 20
+	[ "$placeholder_pages" -le 20 ] || echo "      ..."
+fi
+
+code=$(curl -s -o /dev/null -w '%{http_code}' "$base/this-page-does-not-exist")
+if [ "$code" = "404" ]; then pass "unknown path -> 404"; else fail "unknown path -> HTTP $code, expected 404"; fi
+
+# Unknown host names are rejected by trusted_host_patterns.
+code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: attacker.example' "http://127.0.0.1:9080/")
+if [ "$code" = "400" ]; then pass "unknown host -> 400"; else fail "unknown host -> HTTP $code, expected 400"; fi
+
+# PHP files other than the front controllers must not be reachable.
+for path in sites/default/settings.php sites/default/settings.docker.php autoload.php autoload_runtime.php; do
+	code=$(curl -s -o /dev/null -w '%{http_code}' "$base/$path")
+	if [ "$code" = "403" ]; then pass "/$path -> 403"; else fail "/$path -> HTTP $code, expected 403"; fi
+done
+
+# Security headers from assets/htaccess-prepend.txt; no X-Generator.
+headers=$(curl -sI "$base/")
+for header in 'Referrer-Policy' 'Permissions-Policy' 'Content-Security-Policy' 'X-Content-Type-Options'; do
+	if printf '%s' "$headers" | grep -qi "^$header:"; then pass "header $header"; else fail "header $header missing"; fi
+done
+if printf '%s' "$headers" | grep -qi '^X-Generator:'; then fail "X-Generator header present"; else pass "no X-Generator header"; fi
+
+# SVG (and JSON) are compressed like HTML, CSS and JS (assets/htaccess-prepend.txt);
+# common server configurations leave them out. An SVG file of Drupal core.
+svg=$(find web/core/misc -name '*.svg' -size +1k 2>/dev/null | sort | head -n 1)
+if [ -z "$svg" ]; then
+	fail "no SVG file in web/core/misc to test the compression with"
+elif curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' "$base/${svg#web/}" | grep -qi '^Content-Encoding: gzip'; then
+	pass "SVG gzip-compressed (/${svg#web/})"
+else
+	fail "SVG not compressed (/${svg#web/})"
+fi
+
+# The web server creates image derivatives: the public files must be writable
+# for it (docker/bin/site-install hands them over), otherwise every derivative
+# ends in HTTP 500 - Docker on Linux and the CI, unlike Docker Desktop. A test
+# image in public://smoke-test, styled with the first image style of the site;
+# removed again afterwards. Skipped without the Image module or an image style.
+derivative=$(docker compose exec -T web drush php:eval '
+if (!\Drupal::moduleHandler()->moduleExists("image")) { echo "skip=the Image module is not installed\n"; return; }
+$styles = \Drupal::entityTypeManager()->getStorage("image_style")->loadMultiple();
+if (!$styles) { echo "skip=no image style\n"; return; }
+$style = reset($styles);
+$directory = "public://smoke-test";
+\Drupal::service("file_system")->prepareDirectory($directory, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY);
+$image = imagecreatetruecolor(64, 48);
+imagefill($image, 0, 0, imagecolorallocate($image, 40, 90, 160));
+imagepng($image, "$directory/image.png");
+$style->flush("$directory/image.png");
+echo "style=" . $style->id() . "\n" . "url=" . $style->buildUrl("$directory/image.png") . "\n";
+' 2>&1)
+url=$(printf '%s\n' "$derivative" | sed -n 's/^url=//p' | head -n 1)
+skip=$(printf '%s\n' "$derivative" | sed -n 's/^skip=//p' | head -n 1)
+if [ -n "$skip" ]; then
+	printf 'SKIP  image derivative: %s\n' "$skip"
+elif [ -z "$url" ]; then
+	fail "image derivative: the test image could not be created"
+	printf '%s\n' "$derivative" | head -n 5 | sed 's/^/      /'
+else
+	style=$(printf '%s\n' "$derivative" | sed -n 's/^style=//p' | head -n 1)
+	type=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "$url")
+	case "$type" in
+		"200 image/"*) pass "image derivative ($style) created by the web server -> $type" ;;
+		*) fail "image derivative ($style) -> $type, expected 200 and an image (are the public files writable for www-data?)" ;;
+	esac
+	docker compose exec -T web drush php:eval '
+$fs = \Drupal::service("file_system");
+foreach (\Drupal::entityTypeManager()->getStorage("image_style")->loadMultiple() as $style) {
+  $style->flush("public://smoke-test/image.png");
+  $fs->deleteRecursive("public://styles/" . $style->id() . "/public/smoke-test");
+}
+$fs->deleteRecursive("public://smoke-test");
+' >/dev/null 2>&1 || echo "      (the test image in public://smoke-test could not be removed)"
+fi
+
+# settings.php in git must never contain credentials.
+if grep -Eq "databases\['default'\]|'password'" web/sites/default/settings.php; then
+	fail "web/sites/default/settings.php contains credentials"
+else
+	pass "web/sites/default/settings.php has no credentials"
+fi
+
+# Active configuration matches config/sync.
+if docker compose exec -T web drush config:status 2>&1 | grep -q "No differences"; then
+	pass "configuration matches config/sync"
+else
+	fail "configuration differs from config/sync (drush config:status)"
+fi
+
+code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8033/api/v1/info")
+if [ "$code" = "200" ]; then pass "Mailpit reachable"; else fail "Mailpit -> HTTP $code"; fi
+
+echo
+if [ "$failures" -eq 0 ]; then
+	echo "All checks passed."
+else
+	echo "$failures check(s) failed."
+	exit 1
+fi

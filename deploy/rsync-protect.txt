@@ -1,0 +1,40 @@
+# Files that exist only on the server and never in the commit: rsync --delete-after never deletes
+# them, although the uploaded tree lacks them. A list of its own, so that it does not depend on the
+# filter rule of .gitignore (which rsync implementations such as openrsync ignore); unlike
+# rsync-exclude.txt, a file listed here is still uploaded if a commit contains it.
+# Filter rules of rsync ("P" = protect from deletion).
+
+# Composer scaffold of Drupal core (drupal/core-composer-scaffold, "gitignore": true)
+P /.editorconfig
+P /.gitattributes
+P /web/.csslintrc
+P /web/.eslintignore
+P /web/.eslintrc.json
+P /web/.ht.router.php
+P /web/.htaccess
+P /web/INSTALL.txt
+P /web/README.md
+P /web/autoload.php
+P /web/autoload_runtime.php
+P /web/example.gitignore
+P /web/index.php
+P /web/robots.txt
+P /web/update.php
+P /web/modules/README.txt
+P /web/profiles/README.txt
+P /web/themes/README.txt
+P /web/sites/README.txt
+P /web/sites/development.services.yml
+P /web/sites/example.settings.local.php
+P /web/sites/example.sites.php
+P /web/sites/default/default.services.yml
+P /web/sites/default/default.settings.php
+
+# Installed by Composer on the server, runtime and per-environment files (.gitignore)
+P /auth.json
+P /drush/Commands/contrib/
+P /private/
+P /web/sites/*/files/
+P /web/sites/*/private/
+P /web/sites/*/settings.local.php
+P /web/sites/*/services.local.yml

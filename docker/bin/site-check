@@ -1,0 +1,191 @@
+#!/bin/bash
+# Checks every page of the local site in throwaway containers (nothing is
+# installed on the computer; the site is only read):
+#
+#   links  every page of the sitemap and the 404 page: HTTP status, canonical
+#          URL, hreflang, links, images, scripts, stylesheets, sharing images,
+#          page cache; the redirects of assets/htaccess-prepend.txt
+#          (docker/site-check/pages.py)
+#   html   Nu Html Checker (W3C) on every page: no error and no warning
+#   a11y   axe-core, WCAG 2.2 A and AA and best practices, desktop and mobile,
+#          plus JavaScript errors and failed requests (docker/site-check/browser.mjs)
+#   shots  optional: full-page screenshots, compared with a baseline
+#
+# Usage: docker/bin/site-check [option ...]
+#   --no-html, --no-a11y   skip that check
+#   --shots                take screenshots (tmp/site-check/shots)
+#   --baseline DIR         take screenshots and compare them with DIR, e.g. an
+#                          earlier tmp/site-check/shots moved out of the way;
+#                          images of the differences in tmp/site-check/shots-diff
+#   --pages PATHS          only these pages, comma separated (e.g. /,/about)
+#   --map PROD=LOCAL       check links to another site on its local copy, e.g.
+#                          https://example.org=http://example-org.localhost:8180
+#                          (repeatable; the related sites of .copier-answers.yml
+#                          are always mapped when their stack runs)
+#
+# The pages are requested by the site's own host name and port (Host header,
+# trusted host patterns and absolute URLs as in a browser on the computer): the
+# container joins the network of the Docker stack and forwards the port to the
+# web service; related sites are reached through host.docker.internal.
+# Results in tmp/site-check/ (ignored by git). Exit code 0 = all checks passed,
+# 1 = findings, 2 = the checks could not run. Compatible with macOS /bin/bash 3.2.
+
+set -u
+
+cd "$(dirname "$0")/../.." || exit 2
+
+base=http://adam-web.localhost:9080
+network=adam-web_default
+image=adam-web-site-check:dev
+# Nu Html Checker 26.11.28 (a0cdb41); the project rarely tags its images, so the
+# image is pinned by its digest.
+vnu=ghcr.io/validator/validator@sha256:2dd4135ca29ec0ebf40d8cc34041214f43a516396384283ea92c98e67a3cd5e2
+out=tmp/site-check
+
+html=1
+a11y=1
+shots=0
+baseline=
+pages=
+maps=" https://holmartis.com=http://holmartis.localhost:8580"
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--no-html) html=0 ;;
+		--no-a11y) a11y=0 ;;
+		--shots) shots=1 ;;
+		--baseline) baseline="${2:?--baseline needs a folder}"; shots=1; shift ;;
+		--pages) pages="${2:?--pages needs paths}"; shift ;;
+		--map) maps="$maps ${2:?--map needs PRODUCTION_URL=LOCAL_URL}"; shift ;;
+		-h | --help) sed -n '2,/^$/s/^# \{0,1\}//p' "$0"; exit 0 ;;
+		*) echo "unknown option: $1 (docker/bin/site-check --help)" >&2; exit 2 ;;
+	esac
+	shift
+done
+
+if [ -n "$baseline" ]; then
+	if ! baseline=$(cd "$baseline" 2>/dev/null && pwd); then
+		echo "--baseline: no such folder" >&2
+		exit 2
+	fi
+	case "$baseline/" in
+		"$PWD/$out/"*) echo "--baseline must be outside $out (it is emptied on every run)" >&2; exit 2 ;;
+	esac
+fi
+if ! docker network inspect "$network" >/dev/null 2>&1; then
+	echo "The Docker stack does not run (no network $network): docker compose up -d" >&2
+	exit 2
+fi
+
+# Ports to forward inside the check container and host names that lead there.
+forwards="9080=web:80"
+hosts="--add-host=adam-web.localhost:127.0.0.1"
+map_args=
+for map in $maps; do
+	authority=$(printf '%s' "${map#*=}" | sed -E 's#^http://([^/]+).*$#\1#')
+	host="${authority%%:*}"
+	port="${authority##*:}"
+	case "$map" in
+		*=http://*.localhost:*) ;;
+		*) echo "--map $map: the local URL must be http://<name>.localhost:<port>" >&2; exit 2 ;;
+	esac
+	# A related site whose stack does not run (e.g. in the CI): its links are listed only.
+	if ! curl -s -o /dev/null --max-time 10 "${map#*=}/"; then
+		echo "note: ${map#*=} does not answer – links to ${map%%=*} are listed, not checked"
+		continue
+	fi
+	forwards="$forwards $port=host.docker.internal:$port"
+	hosts="$hosts --add-host=$host:127.0.0.1"
+	map_args="$map_args --map=$map"
+done
+
+echo "Building the check image $image (docker/site-check) ..."
+if ! docker build --quiet --tag "$image" docker/site-check >/dev/null; then
+	echo "The check image could not be built." >&2
+	exit 2
+fi
+
+rm -rf "$out"
+mkdir -p "$out"
+
+# A throwaway container of the check image in the network of the stack.
+in_container() {
+	# shellcheck disable=SC2086 # $hosts holds several options
+	docker run --rm --init --shm-size=1g --network "$network" \
+		--add-host=host.docker.internal:host-gateway $hosts \
+		--user "$(id -u):$(id -g)" -e HOME=/tmp -e FORWARDS="$forwards" \
+		-v "$PWD/$out:/out" -v "$PWD/assets:/assets:ro" \
+		${baseline:+-v "$baseline:/baseline:ro"} \
+		"$image" "$@"
+}
+
+summary=
+failures=0
+result() {
+	if [ "$2" -eq 0 ]; then
+		summary="$summary
+PASS  $1"
+	else
+		summary="$summary
+FAIL  $1"
+		failures=$((failures + 1))
+	fi
+}
+
+echo
+echo "== links: every page of the sitemap and the 404 page ($base)"
+# shellcheck disable=SC2086 # $map_args holds several options
+in_container python3 /opt/site-check/pages.py --base "$base" \
+	--production https://adam.holoubek.com --production https://www.adam.holoubek.com \
+	--languages cs,en --redirects /assets/htaccess-prepend.txt \
+	--out /out $map_args ${pages:+--pages "$pages"} | tee "$out/links.txt"
+status=${PIPESTATUS[0]}
+if [ "$status" -ge 2 ] || [ ! -s "$out/pages.txt" ]; then
+	echo "The pages could not be read – stopped." >&2
+	exit 2
+fi
+result "links ($out/links.txt)" "$status"
+
+if [ "$html" -eq 1 ]; then
+	echo
+	echo "== html: Nu Html Checker"
+	if docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/$out/html:/html:ro" "$vnu" \
+		java -jar /vnu.jar --format gnu --stdout --exit-zero-always /html >"$out/html.txt" 2>"$out/html.log"; then
+		sed -i.bak -e 's#^"file:/html/\([^"]*\)\.html":#\1:#' "$out/html.txt" && rm -f "$out/html.txt.bak"
+		errors=$(grep -c ': error: ' "$out/html.txt")
+		warnings=$(grep -c ': info warning: ' "$out/html.txt")
+		echo "pages: $(find "$out/html" -name '*.html' | wc -l | tr -d ' '), errors: $errors, warnings: $warnings"
+		grep -E ': (error|info warning): ' "$out/html.txt" | head -n 60
+		result "html: $errors errors, $warnings warnings ($out/html.txt)" $((errors + warnings))
+	else
+		cat "$out/html.log" >&2
+		result "html: the checker did not run ($out/html.log)" 1
+	fi
+fi
+
+if [ "$a11y" -eq 1 ] || [ "$shots" -eq 1 ]; then
+	echo
+	what=
+	[ "$a11y" -eq 1 ] && what="accessibility (axe-core), page errors"
+	[ "$shots" -eq 1 ] && what="${what:+$what, }screenshots"
+	echo "== browser: $what"
+	set -- --pages /out/pages.txt
+	[ "$a11y" -eq 1 ] && set -- "$@" --a11y
+	[ "$shots" -eq 1 ] && set -- "$@" --shots /out/shots
+	[ -n "$baseline" ] && set -- "$@" --baseline /baseline --diff /out/shots-diff
+	in_container node /opt/site-check/browser.mjs "$@" | tee "$out/browser.txt"
+	status=${PIPESTATUS[0]}
+	label=
+	[ "$a11y" -eq 1 ] && label="a11y"
+	[ "$shots" -eq 1 ] && label="${label:+$label, }shots"
+	[ -n "$baseline" ] && label="$label compared with $baseline"
+	result "$label ($out/browser.txt)" "$status"
+fi
+
+echo "$summary"
+echo
+if [ "$failures" -eq 0 ]; then
+	echo "All site checks passed."
+else
+	echo "$failures site check(s) failed."
+	exit 1
+fi

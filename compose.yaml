@@ -1,0 +1,108 @@
+# Local development stack of Adam Holoubek – personal website (Drupal 11).
+# Docker is used for local development only; the website runs on shared hosting.
+#
+# Ports are bound to 127.0.0.1 only:
+#
+#   web      http://adam-web.localhost:9080
+#   mailpit  http://localhost:8033
+#   db       127.0.0.1:13314, database and user adam_web_dev
+#
+# Secrets are files in .secrets/ (not in git), created by docker/bin/init-secrets.
+# Local Composer packages (../../../HOLMARTIS/SourceCodes) are mounted read-only at /packages
+# (path repository in composer.json); Composer runs only in the container.
+
+name: adam-web
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    image: adam-web-php:dev
+    environment:
+      DRUPAL_ENV: docker
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: adam_web_dev
+      DB_USER: adam_web_dev
+      LOCAL_HOST: adam-web.localhost
+      COMPOSER_CACHE_DIR: /composer-cache
+      DRUSH_OPTIONS_URI: http://adam-web.localhost:9080
+    secrets:
+      - db_password
+      - hash_salt
+      - drupal_admin_password
+    volumes:
+      - .:/var/www/html
+      - ../../../HOLMARTIS/SourceCodes:/packages:ro
+      - composer-cache:/composer-cache
+    ports:
+      - "127.0.0.1:9080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/robots.txt"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4.13
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --transaction-isolation=READ-COMMITTED
+      - --max-allowed-packet=64M
+    environment:
+      MARIADB_DATABASE: adam_web_dev
+      MARIADB_USER: adam_web_dev
+      MARIADB_PASSWORD_FILE: /run/secrets/db_password
+      MARIADB_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets:
+      - db_password
+      - db_root_password
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:13314:3306"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.33.1
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    ports:
+      - "127.0.0.1:8033:8025"
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+secrets:
+  db_password:
+    file: .secrets/db_password
+  db_root_password:
+    file: .secrets/db_root_password
+  hash_salt:
+    file: .secrets/hash_salt
+  drupal_admin_password:
+    file: .secrets/drupal_admin_password
+
+volumes:
+  db-data:
+  composer-cache:
