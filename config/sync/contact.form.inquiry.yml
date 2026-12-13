@@ -1,7 +1,16 @@
 uuid: a4e020eb-6655-4c2c-99da-a03e9fd98827
 langcode: cs
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - holmartis_contact
+third_party_settings:
+  holmartis_contact:
+    privacy_note: 'Údaje použiji jen k odpovědi na vaši zprávu.'
+    hide_preview: true
+    subject_from_fields: true
+    topic_field: field_topic
+    valid_build_id: true
 id: inquiry
 label: Zpráva
 recipients:

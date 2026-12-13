@@ -1,2 +1,5 @@
-label: Inquiry
+label: Message
 message: 'Thank you for your message. I will get back to you soon.'
+third_party_settings:
+  holmartis_contact:
+    privacy_note: 'I will use your details only to reply to your message.'
