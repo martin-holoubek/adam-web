@@ -1,0 +1,6 @@
+.env
+.env.*
+.secrets/
+auth.json
+*.sql
+*.sql.gz
