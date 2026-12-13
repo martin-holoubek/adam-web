@@ -1,0 +1,17 @@
+name: 'Adam Holoubek – site'
+type: module
+description: 'Site-specific part of adam.holoubek.com: the initial content (deploy hook) and the structured data of articles.'
+package: Custom
+core_version_requirement: ^11.4 || ^12
+dependencies:
+  - drupal:block_content
+  - drupal:content_translation
+  - drupal:language
+  - drupal:menu_link_content
+  - drupal:node
+  - drupal:path
+  - drupal:taxonomy
+  - holmartis_content_seed:holmartis_content_seed
+  - holmartis_seo:holmartis_seo
+  - metatag:metatag
+  - paragraphs:paragraphs

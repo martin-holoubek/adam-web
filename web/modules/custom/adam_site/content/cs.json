@@ -1,0 +1,510 @@
+{
+  "langcode": "cs",
+  "entities": [
+    {
+      "key": "taxonomy_term:tags:sample",
+      "entity_type": "taxonomy_term",
+      "bundle": "tags",
+      "values": {
+        "name": "Ukázka",
+        "path": "/pisu/stitek/ukazka"
+      }
+    },
+    {
+      "key": "block_content:site_info",
+      "entity_type": "block_content",
+      "bundle": "site_info",
+      "values": {
+        "info": "Údaje o webu",
+        "field_name": "Adam Holoubek",
+        "field_job_title": "Student práv",
+        "field_tagline": "Student 2. ročníku Právnické fakulty Masarykovy univerzity",
+        "field_email": "adam@holoubek.com",
+        "field_footer_note": "Nejsem advokát a neposkytuji právní služby – texty na tomto webu jsou studentské poznámky, ne právní rady.",
+        "field_affiliation": {
+          "uri": "https://www.law.muni.cz/",
+          "title": "Právnická fakulta Masarykovy univerzity"
+        }
+      }
+    },
+    {
+      "key": "node:home",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 1,
+      "values": {
+        "title": "Úvod",
+        "status": true,
+        "path": "/",
+        "field_metatags": {
+          "title": "Adam Holoubek – student práv, Právnická fakulta MU",
+          "description": "Adam Holoubek, student 2. ročníku Právnické fakulty Masarykovy univerzity: studium, zkušenosti, texty o právu a kontakt."
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "hero",
+              "values": {
+                "field_kicker": "Právnická fakulta Masarykovy univerzity · 2. ročník",
+                "field_heading": "Adam Holoubek",
+                "field_lead": "Student 2. ročníku Právnické fakulty Masarykovy univerzity. [DOPLNIT: jedna věta o tom, kam mířím – advokacie, justice, firma nebo státní správa]",
+                "field_links": [
+                  {
+                    "uri": {
+                      "@ref": "node:home"
+                    },
+                    "title": "Napište mi",
+                    "options": {
+                      "fragment": "kontakt"
+                    }
+                  },
+                  {
+                    "uri": {
+                      "@ref": "node:writing"
+                    },
+                    "title": "Co píšu"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "cards",
+              "values": {
+                "field_anchor": "zajmy",
+                "field_kicker": "Zájmy",
+                "field_heading": "Co mě v právu zajímá",
+                "field_lead": "[DOPLNIT: dvě až tři oblasti práva a proč]",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "card",
+                      "values": {
+                        "field_icon": "document",
+                        "field_heading": "[DOPLNIT: oblast 1]",
+                        "field_text": "[DOPLNIT: dvě věty, co mě na ní zajímá]"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "card",
+                      "values": {
+                        "field_icon": "shield",
+                        "field_heading": "[DOPLNIT: oblast 2]",
+                        "field_text": "[DOPLNIT: dvě věty, co mě na ní zajímá]"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "card",
+                      "values": {
+                        "field_icon": "globe",
+                        "field_heading": "[DOPLNIT: oblast 3]",
+                        "field_text": "[DOPLNIT: dvě věty, co mě na ní zajímá]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "timeline",
+              "values": {
+                "field_anchor": "studium",
+                "field_kicker": "Studium a zkušenosti",
+                "field_heading": "Studium",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: od roku] – dosud",
+                        "field_heading": "[DOPLNIT: studijní program]",
+                        "field_organization": "Právnická fakulta Masarykovy univerzity",
+                        "field_text": "2. ročník"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: rok]",
+                        "field_heading": "[DOPLNIT: seminář, kurz nebo letní škola]",
+                        "field_organization": "[DOPLNIT: kde]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "timeline",
+              "values": {
+                "field_anchor": "praxe",
+                "field_heading": "Praxe a stáže",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: od – do]",
+                        "field_heading": "[DOPLNIT: stáž nebo brigáda]",
+                        "field_organization": "[DOPLNIT: kancelář, soud nebo firma]",
+                        "field_text": "[DOPLNIT: co jsem tam dělal – jedna věta]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "timeline",
+              "values": {
+                "field_anchor": "aktivity",
+                "field_heading": "Soutěže, spolky a dobrovolnictví",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: rok]",
+                        "field_heading": "[DOPLNIT: soutěž (např. moot court), spolek nebo dobrovolnictví]",
+                        "field_organization": "[DOPLNIT: pořadatel]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "facts",
+              "values": {
+                "field_anchor": "jazyky",
+                "field_kicker": "Jazyky a dovednosti",
+                "field_heading": "Jazyky a dovednosti",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "fact",
+                      "values": {
+                        "field_label": "Jazyky",
+                        "field_value": "[DOPLNIT: jazyky a úroveň]"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "fact",
+                      "values": {
+                        "field_label": "Dovednosti",
+                        "field_value": "[DOPLNIT: dovednosti]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "article_list",
+              "values": {
+                "field_anchor": "pisu",
+                "field_kicker": "Píšu",
+                "field_heading": "Poslední texty",
+                "field_count": 3,
+                "field_link": {
+                  "uri": {
+                    "@ref": "node:writing"
+                  },
+                  "title": "Všechny texty"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "zivotopis",
+                "field_kicker": "Životopis",
+                "field_heading": "Životopis",
+                "field_body": {
+                  "value": "<p>Životopis ve formátu PDF bude ke stažení tady – bez adresy a telefonu. [DOPLNIT: PDF životopisu]</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "contact",
+              "values": {
+                "field_anchor": "kontakt",
+                "field_kicker": "Kontakt",
+                "field_heading": "Napište mi",
+                "field_lead": "Napište mi přes formulář nebo e-mailem."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:not-found",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 2,
+      "values": {
+        "title": "Stránka nenalezena",
+        "status": true,
+        "path": "/stranka-nenalezena",
+        "field_metatags": {
+          "title": "Stránka nenalezena"
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "hero",
+              "values": {
+                "field_kicker": "Chyba 404",
+                "field_heading": "Tahle stránka tu není",
+                "field_lead": "Možná se přesunula, nebo je v adrese překlep. Zkuste úvodní stránku nebo texty.",
+                "field_links": [
+                  {
+                    "uri": {
+                      "@ref": "node:home"
+                    },
+                    "title": "Úvodní stránka"
+                  },
+                  {
+                    "uri": {
+                      "@ref": "node:writing"
+                    },
+                    "title": "Texty"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:writing",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 3,
+      "values": {
+        "title": "Píšu",
+        "status": true,
+        "path": "/pisu",
+        "field_metatags": {
+          "title": "Píšu – texty o právu",
+          "description": "Krátké studentské texty o právu. Nejsou to právní rady."
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "hero",
+              "values": {
+                "field_kicker": "Píšu",
+                "field_heading": "Texty o právu",
+                "field_lead": "[DOPLNIT: o čem píšu a pro koho – dvě věty]"
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "article_list",
+              "values": {
+                "field_anchor": "texty",
+                "field_heading": "Všechny texty",
+                "field_count": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:privacy",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 4,
+      "values": {
+        "title": "Osobní údaje",
+        "status": true,
+        "path": "/osobni-udaje",
+        "field_metatags": {
+          "title": "Osobní údaje a cookies"
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "provozovatel",
+                "field_heading": "Kdo web provozuje",
+                "field_body": {
+                  "value": "<p>Adam Holoubek, e-mail adam@holoubek.com.</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "osobni-udaje",
+                "field_heading": "Ochrana osobních údajů",
+                "field_body": {
+                  "value": "<p>Když mi napíšete přes kontaktní formulář nebo e-mailem, zpracovávám vaše jméno, e-mailovou adresu a obsah zprávy – jen abych vám mohl odpovědět. Zprávy z formuláře se na webu neukládají, přicházejí e-mailem.</p><p>[DOPLNIT: jak dlouho zprávy uchovávám, právní základ a vaše práva – text nechat zkontrolovat]</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "cookies",
+                "field_heading": "Cookies",
+                "field_body": {
+                  "value": "<p>Web nepoužívá analytické ani reklamní cookies a neměří návštěvnost. Technickou cookie ukládá jen přihlášeným správcům webu.</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:sample-1",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Ukázkový článek 1 – zástupný text",
+        "status": true,
+        "created": 1796115600,
+        "path": "/pisu/ukazkovy-clanek-1",
+        "field_summary": "Ukázka – zástupný text, který ukazuje vzhled článku. [DOPLNIT: shrnutí článku]",
+        "field_body": {
+          "value": "<p>Toto je ukázkový článek se zástupným textem. Ukazuje, jak bude vypadat skutečný text, který napíše Adam. [DOPLNIT: text článku]</p><h2>Mezititulek</h2><p>Odstavec zástupného textu. Text na tomto webu nebude právní radou.</p><blockquote><p>Ukázka citace – zástupný text.</p></blockquote><h3>Menší mezititulek</h3><ul><li>První bod zástupného textu</li><li>Druhý bod zástupného textu</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:sample-2",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Ukázkový článek 2 – zástupný text",
+        "status": true,
+        "created": 1796720400,
+        "path": "/pisu/ukazkovy-clanek-2",
+        "field_summary": "Ukázka – zástupný text, který ukazuje vzhled článku. [DOPLNIT: shrnutí článku]",
+        "field_body": {
+          "value": "<p>Toto je ukázkový článek se zástupným textem. Ukazuje, jak bude vypadat skutečný text, který napíše Adam. [DOPLNIT: text článku]</p><h2>Mezititulek</h2><p>Odstavec zástupného textu. Text na tomto webu nebude právní radou.</p><blockquote><p>Ukázka citace – zástupný text.</p></blockquote><h3>Menší mezititulek</h3><ul><li>První bod zástupného textu</li><li>Druhý bod zástupného textu</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    },
+    {
+      "key": "menu_link_content:main:studium",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "main",
+        "link": {
+          "uri": {
+            "@ref": "node:home"
+          },
+          "options": {
+            "fragment": "studium"
+          }
+        },
+        "title": "Studium a zkušenosti",
+        "weight": 0,
+        "expanded": false
+      }
+    },
+    {
+      "key": "menu_link_content:main:writing",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "main",
+        "link": {
+          "uri": {
+            "@ref": "node:writing"
+          }
+        },
+        "title": "Píšu",
+        "weight": 1,
+        "expanded": false
+      }
+    },
+    {
+      "key": "menu_link_content:main:contact",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "main",
+        "link": {
+          "uri": {
+            "@ref": "node:home"
+          },
+          "options": {
+            "fragment": "kontakt"
+          }
+        },
+        "title": "Kontakt",
+        "weight": 2,
+        "expanded": false
+      }
+    },
+    {
+      "key": "menu_link_content:footer:privacy",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "footer",
+        "link": {
+          "uri": {
+            "@ref": "node:privacy"
+          }
+        },
+        "title": "Osobní údaje",
+        "weight": 0,
+        "expanded": false
+      }
+    }
+  ]
+}

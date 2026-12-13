@@ -1,0 +1,510 @@
+{
+  "langcode": "en",
+  "entities": [
+    {
+      "key": "taxonomy_term:tags:sample",
+      "entity_type": "taxonomy_term",
+      "bundle": "tags",
+      "values": {
+        "name": "Sample",
+        "path": "/writing/tag/sample"
+      }
+    },
+    {
+      "key": "block_content:site_info",
+      "entity_type": "block_content",
+      "bundle": "site_info",
+      "values": {
+        "info": "Site information",
+        "field_name": "Adam Holoubek",
+        "field_job_title": "Law student",
+        "field_tagline": "Second-year student at the Faculty of Law, Masaryk University",
+        "field_email": "adam@holoubek.com",
+        "field_footer_note": "I am not a lawyer and do not provide legal services – the texts on this website are a student's notes, not legal advice.",
+        "field_affiliation": {
+          "uri": "https://www.law.muni.cz/en",
+          "title": "Faculty of Law, Masaryk University"
+        }
+      }
+    },
+    {
+      "key": "node:home",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 1,
+      "values": {
+        "title": "Home",
+        "status": true,
+        "path": "/",
+        "field_metatags": {
+          "title": "Adam Holoubek – law student, Faculty of Law, Masaryk University",
+          "description": "Adam Holoubek, a second-year student at the Faculty of Law, Masaryk University: studies, experience, texts about law and contact."
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "hero",
+              "values": {
+                "field_kicker": "Faculty of Law, Masaryk University · second year",
+                "field_heading": "Adam Holoubek",
+                "field_lead": "Second-year student at the Faculty of Law, Masaryk University. [DOPLNIT: one sentence on where I am heading – a law firm, the courts, a company or public administration]",
+                "field_links": [
+                  {
+                    "uri": {
+                      "@ref": "node:home"
+                    },
+                    "title": "Get in touch",
+                    "options": {
+                      "fragment": "kontakt"
+                    }
+                  },
+                  {
+                    "uri": {
+                      "@ref": "node:writing"
+                    },
+                    "title": "What I write"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "cards",
+              "values": {
+                "field_anchor": "zajmy",
+                "field_kicker": "Interests",
+                "field_heading": "What interests me in law",
+                "field_lead": "[DOPLNIT: two or three areas of law and why]",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "card",
+                      "values": {
+                        "field_icon": "document",
+                        "field_heading": "[DOPLNIT: area 1]",
+                        "field_text": "[DOPLNIT: two sentences on what interests me about it]"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "card",
+                      "values": {
+                        "field_icon": "shield",
+                        "field_heading": "[DOPLNIT: area 2]",
+                        "field_text": "[DOPLNIT: two sentences on what interests me about it]"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "card",
+                      "values": {
+                        "field_icon": "globe",
+                        "field_heading": "[DOPLNIT: area 3]",
+                        "field_text": "[DOPLNIT: two sentences on what interests me about it]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "timeline",
+              "values": {
+                "field_anchor": "studium",
+                "field_kicker": "Studies and experience",
+                "field_heading": "Studies",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: since] – present",
+                        "field_heading": "[DOPLNIT: study programme]",
+                        "field_organization": "Faculty of Law, Masaryk University",
+                        "field_text": "Second year"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: year]",
+                        "field_heading": "[DOPLNIT: seminar, course or summer school]",
+                        "field_organization": "[DOPLNIT: where]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "timeline",
+              "values": {
+                "field_anchor": "praxe",
+                "field_heading": "Internships and work",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: from – to]",
+                        "field_heading": "[DOPLNIT: internship or job]",
+                        "field_organization": "[DOPLNIT: law firm, court or company]",
+                        "field_text": "[DOPLNIT: what I did there – one sentence]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "timeline",
+              "values": {
+                "field_anchor": "aktivity",
+                "field_heading": "Competitions, societies and volunteering",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "timeline_item",
+                      "values": {
+                        "field_period": "[DOPLNIT: year]",
+                        "field_heading": "[DOPLNIT: competition (e.g. a moot court), society or volunteering]",
+                        "field_organization": "[DOPLNIT: organiser]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "facts",
+              "values": {
+                "field_anchor": "jazyky",
+                "field_kicker": "Languages and skills",
+                "field_heading": "Languages and skills",
+                "field_items": [
+                  {
+                    "@inline": {
+                      "bundle": "fact",
+                      "values": {
+                        "field_label": "Languages",
+                        "field_value": "[DOPLNIT: languages and level]"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "fact",
+                      "values": {
+                        "field_label": "Skills",
+                        "field_value": "[DOPLNIT: skills]"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "article_list",
+              "values": {
+                "field_anchor": "pisu",
+                "field_kicker": "Writing",
+                "field_heading": "Latest texts",
+                "field_count": 3,
+                "field_link": {
+                  "uri": {
+                    "@ref": "node:writing"
+                  },
+                  "title": "All texts"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "zivotopis",
+                "field_kicker": "CV",
+                "field_heading": "Curriculum vitae",
+                "field_body": {
+                  "value": "<p>A CV in PDF will be available for download here – without an address and phone number. [DOPLNIT: CV in PDF]</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "contact",
+              "values": {
+                "field_anchor": "kontakt",
+                "field_kicker": "Contact",
+                "field_heading": "Get in touch",
+                "field_lead": "Write to me using the form or by email."
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:not-found",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 2,
+      "values": {
+        "title": "Page not found",
+        "status": true,
+        "path": "/page-not-found",
+        "field_metatags": {
+          "title": "Page not found"
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "hero",
+              "values": {
+                "field_kicker": "Error 404",
+                "field_heading": "This page is not here",
+                "field_lead": "It may have moved, or the address has a typo. Try the home page or the texts.",
+                "field_links": [
+                  {
+                    "uri": {
+                      "@ref": "node:home"
+                    },
+                    "title": "Home page"
+                  },
+                  {
+                    "uri": {
+                      "@ref": "node:writing"
+                    },
+                    "title": "Texts"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:writing",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 3,
+      "values": {
+        "title": "Writing",
+        "status": true,
+        "path": "/writing",
+        "field_metatags": {
+          "title": "Writing – texts about law",
+          "description": "Short student texts about law. They are not legal advice."
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "hero",
+              "values": {
+                "field_kicker": "Writing",
+                "field_heading": "Texts about law",
+                "field_lead": "[DOPLNIT: what I write about and for whom – two sentences]"
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "article_list",
+              "values": {
+                "field_anchor": "texty",
+                "field_heading": "All texts",
+                "field_count": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:privacy",
+      "entity_type": "node",
+      "bundle": "landing_page",
+      "id": 4,
+      "values": {
+        "title": "Privacy",
+        "status": true,
+        "path": "/privacy",
+        "field_metatags": {
+          "title": "Personal data and cookies"
+        },
+        "field_sections": [
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "provozovatel",
+                "field_heading": "Who runs this website",
+                "field_body": {
+                  "value": "<p>Adam Holoubek, email adam@holoubek.com.</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "osobni-udaje",
+                "field_heading": "Personal data",
+                "field_body": {
+                  "value": "<p>When you write to me using the contact form or by email, I process your name, email address and the message – only to be able to reply. Messages from the form are not stored on the website; they arrive by email.</p><p>[DOPLNIT: how long I keep messages, the legal basis and your rights – have the text checked]</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          },
+          {
+            "@inline": {
+              "bundle": "text_block",
+              "values": {
+                "field_anchor": "cookies",
+                "field_heading": "Cookies",
+                "field_body": {
+                  "value": "<p>This website uses no analytics or advertising cookies and does not track visits. A technical cookie is stored only for the logged-in administrators of the website.</p>",
+                  "format": "simple_text"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:sample-1",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Sample article 1 – placeholder text",
+        "status": true,
+        "created": 1796115600,
+        "path": "/writing/sample-article-1",
+        "field_summary": "Sample – placeholder text that shows how an article looks. [DOPLNIT: summary of the article]",
+        "field_body": {
+          "value": "<p>This is a sample article with placeholder text. It shows how a real text written by Adam will look. [DOPLNIT: text of the article]</p><h2>Subheading</h2><p>A paragraph of placeholder text. Texts on this website are not legal advice.</p><blockquote><p>A sample quotation – placeholder text.</p></blockquote><h3>Smaller subheading</h3><ul><li>First point of placeholder text</li><li>Second point of placeholder text</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:sample-2",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Sample article 2 – placeholder text",
+        "status": true,
+        "created": 1796720400,
+        "path": "/writing/sample-article-2",
+        "field_summary": "Sample – placeholder text that shows how an article looks. [DOPLNIT: summary of the article]",
+        "field_body": {
+          "value": "<p>This is a sample article with placeholder text. It shows how a real text written by Adam will look. [DOPLNIT: text of the article]</p><h2>Subheading</h2><p>A paragraph of placeholder text. Texts on this website are not legal advice.</p><blockquote><p>A sample quotation – placeholder text.</p></blockquote><h3>Smaller subheading</h3><ul><li>First point of placeholder text</li><li>Second point of placeholder text</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    },
+    {
+      "key": "menu_link_content:main:studium",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "main",
+        "link": {
+          "uri": {
+            "@ref": "node:home"
+          },
+          "options": {
+            "fragment": "studium"
+          }
+        },
+        "title": "Studies and experience",
+        "weight": 0,
+        "expanded": false
+      }
+    },
+    {
+      "key": "menu_link_content:main:writing",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "main",
+        "link": {
+          "uri": {
+            "@ref": "node:writing"
+          }
+        },
+        "title": "Writing",
+        "weight": 1,
+        "expanded": false
+      }
+    },
+    {
+      "key": "menu_link_content:main:contact",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "main",
+        "link": {
+          "uri": {
+            "@ref": "node:home"
+          },
+          "options": {
+            "fragment": "kontakt"
+          }
+        },
+        "title": "Contact",
+        "weight": 2,
+        "expanded": false
+      }
+    },
+    {
+      "key": "menu_link_content:footer:privacy",
+      "entity_type": "menu_link_content",
+      "bundle": "menu_link_content",
+      "values": {
+        "menu_name": "footer",
+        "link": {
+          "uri": {
+            "@ref": "node:privacy"
+          }
+        },
+        "title": "Privacy",
+        "weight": 0,
+        "expanded": false
+      }
+    }
+  ]
+}
