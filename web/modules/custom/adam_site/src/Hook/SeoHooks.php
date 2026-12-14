@@ -17,9 +17,10 @@ use Drupal\node\NodeInterface;
  *
  * Holmartis SEO builds the site owner (Person), WebSite and BreadcrumbList;
  * an article page gets a BlogPosting by the owner: headline, description
- * (the summary), dates, language, image and keywords (the tags). Until the
- * module does this itself (a request recorded in the documentation of the
- * site), the site adds it with the alter hook of the module.
+ * (the summary), dates, language, image and keywords (the tags); only the
+ * image and the tags that the visitor may see. Until the module does this
+ * itself (a request recorded in the documentation of the site), the site adds
+ * it with the alter hook of the module.
  */
 final class SeoHooks {
 
@@ -98,6 +99,11 @@ final class SeoHooks {
     if ($node->hasField('field_tags')) {
       foreach ($node->get('field_tags')->referencedEntities() as $term) {
         $cacheability->addCacheableDependency($term);
+        $access = $term->access('view', NULL, TRUE);
+        $cacheability->addCacheableDependency($access);
+        if (!$access->isAllowed()) {
+          continue;
+        }
         $langcode = $node->language()->getId();
         $term = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
         $keywords[] = (string) $term->label();
@@ -118,6 +124,11 @@ final class SeoHooks {
       return '';
     }
     $cacheability->addCacheableDependency($media);
+    $access = $media->access('view', NULL, TRUE);
+    $cacheability->addCacheableDependency($access);
+    if (!$access->isAllowed()) {
+      return '';
+    }
     $file = $media->get('field_media_image')->entity;
     if (!$file instanceof FileInterface) {
       return '';
