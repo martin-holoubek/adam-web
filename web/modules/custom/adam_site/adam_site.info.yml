@@ -1,9 +1,10 @@
 name: 'Adam Holoubek – site'
 type: module
-description: 'Site-specific part of adam.holoubek.com: the initial content (deploy hook) and the structured data of articles.'
+description: 'Site-specific part of adam.holoubek.com: the initial content (deploy hook), the structured data of articles and the autocomplete tokens of the contact form.'
 package: Custom
 core_version_requirement: ^11.4 || ^12
 dependencies:
+  - contact:contact
   - drupal:block_content
   - drupal:content_translation
   - drupal:language
