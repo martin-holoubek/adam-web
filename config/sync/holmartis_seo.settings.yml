@@ -24,14 +24,14 @@ identity:
     logo: ''
     same_as:
       - field_linkedin
-  country: CZ
+  country: ''
   theme_logo: false
   area_served: {  }
   opening_hours: {  }
   related:
     -
       property: affiliation
-      type: CollegeOrUniversity
+      type: Organization
       field: field_affiliation
 site_author:
   type: Organization
