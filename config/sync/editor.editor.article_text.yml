@@ -23,12 +23,16 @@ settings:
       - bulletedList
       - numberedList
       - blockQuote
+      - '|'
+      - textPartLanguage
   plugins:
     ckeditor5_heading:
       enabled_headings:
         - heading2
         - heading3
         - heading4
+    ckeditor5_language:
+      language_list: all
     ckeditor5_list:
       properties:
         reversed: false
