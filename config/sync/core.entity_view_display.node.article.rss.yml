@@ -1,0 +1,35 @@
+uuid: 5d5f55fa-4e22-481b-bd35-2f682dce1274
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.rss
+    - field.field.node.article.field_body
+    - field.field.node.article.field_media
+    - field.field.node.article.field_metatags
+    - field.field.node.article.field_references
+    - field.field.node.article.field_summary
+    - field.field.node.article.field_tags
+    - node.type.article
+  module:
+    - user
+id: node.article.rss
+targetEntityType: node
+bundle: article
+mode: rss
+content:
+  field_summary:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_body: true
+  field_media: true
+  field_metatags: true
+  field_references: true
+  field_tags: true
+  langcode: true
+  links: true

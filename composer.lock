@@ -2576,7 +2576,7 @@
             "dist": {
                 "type": "path",
                 "url": "/packages/drupal-recipe-blog",
-                "reference": "e35d371c2b7aa6f3c439d067cc6e88efccce4c96"
+                "reference": "b07b43883766e09286aac489f0b51c6a180e4e61"
             },
             "require": {
                 "drupal/core": "^11.4 || ^12",
@@ -2787,12 +2787,13 @@
             "dist": {
                 "type": "path",
                 "url": "/packages/drupal-theme-ink",
-                "reference": "10b5a1d2267766928a2cf8e9d6783f43ff9eae0e"
+                "reference": "e67cae1a12b9bbe88e6454e4df09ee4faca3b43d"
             },
             "require": {
                 "drupal/core": "^11.4 || ^12",
                 "holmartis/drupal-recipe-blog": "^1.0",
                 "holmartis/drupal-theme-components": "^1.0",
+                "holmartis/drupal-typography": "^1.0",
                 "php": ">=8.3"
             },
             "type": "drupal-theme",
