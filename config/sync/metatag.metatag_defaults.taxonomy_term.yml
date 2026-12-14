@@ -9,4 +9,4 @@ label: 'Termín taxonomie'
 tags:
   canonical_url: '[term:url]'
   description: '[term:description]'
-  title: '[term:name] | [site:name]'
+  title: 'Štítek: [term:name] | [site:name]'

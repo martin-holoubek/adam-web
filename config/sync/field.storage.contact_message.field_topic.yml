@@ -21,7 +21,7 @@ settings:
       label: 'Stáž, brigáda nebo spolupráce'
     -
       value: writing
-      label: 'K textu na webu'
+      label: 'K článku na webu'
     -
       value: other
       label: Jiné

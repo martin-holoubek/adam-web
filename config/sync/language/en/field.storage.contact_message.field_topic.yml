@@ -3,8 +3,8 @@ settings:
     -
       label: 'General question'
     -
-      label: 'Internship, job or cooperation'
+      label: 'Internship, part-time job or collaboration'
     -
-      label: 'About a text on this website'
+      label: 'About an article on this website'
     -
       label: Other
