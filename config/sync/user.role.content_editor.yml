@@ -39,7 +39,6 @@ permissions:
   - 'access files overview'
   - 'access media overview'
   - 'access taxonomy overview'
-  - 'administer url aliases'
   - 'create article content'
   - 'create content translations'
   - 'create document media'
