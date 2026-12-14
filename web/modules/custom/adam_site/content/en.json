@@ -38,7 +38,7 @@
         "path": "/",
         "field_metatags": {
           "title": "Adam Holoubek – law student, Faculty of Law, Masaryk University",
-          "description": "Adam Holoubek, a second-year student at the Faculty of Law, Masaryk University: studies, experience, texts about law and contact."
+          "description": "Adam Holoubek, a second-year student at the Faculty of Law, Masaryk University: studies, experience, writing on law and contact."
         },
         "field_sections": [
           {
@@ -50,9 +50,7 @@
                 "field_lead": "Second-year student at the Faculty of Law, Masaryk University. [DOPLNIT: one sentence on where I am heading – a law firm, the courts, a company or public administration]",
                 "field_links": [
                   {
-                    "uri": {
-                      "@ref": "node:home"
-                    },
+                    "uri": "internal:/",
                     "title": "Get in touch",
                     "options": {
                       "fragment": "kontakt"
@@ -192,7 +190,7 @@
               "bundle": "facts",
               "values": {
                 "field_anchor": "jazyky",
-                "field_kicker": "Languages and skills",
+                "field_kicker": "Skills",
                 "field_heading": "Languages and skills",
                 "field_items": [
                   {
@@ -223,13 +221,13 @@
               "values": {
                 "field_anchor": "pisu",
                 "field_kicker": "Writing",
-                "field_heading": "Latest texts",
+                "field_heading": "Latest articles",
                 "field_count": 3,
                 "field_link": {
                   "uri": {
                     "@ref": "node:writing"
                   },
-                  "title": "All texts"
+                  "title": "All articles"
                 }
               }
             }
@@ -240,7 +238,7 @@
               "values": {
                 "field_anchor": "zivotopis",
                 "field_kicker": "CV",
-                "field_heading": "Curriculum vitae",
+                "field_heading": "CV in PDF",
                 "field_body": {
                   "value": "<p>A CV in PDF will be available for download here – without an address and phone number. [DOPLNIT: CV in PDF]</p>",
                   "format": "simple_text"
@@ -255,7 +253,7 @@
                 "field_anchor": "kontakt",
                 "field_kicker": "Contact",
                 "field_heading": "Get in touch",
-                "field_lead": "Write to me using the form or by email."
+                "field_lead": "Write to me using the form or by email. I do not give legal advice – for a specific legal problem, please contact a lawyer. [DOPLNIT: link to the LinkedIn profile – the LinkedIn field of the site information]"
               }
             }
           }
@@ -272,7 +270,7 @@
         "status": true,
         "path": "/page-not-found",
         "field_metatags": {
-          "title": "Page not found"
+          "title": "Page not found | [site:name]"
         },
         "field_sections": [
           {
@@ -280,20 +278,18 @@
               "bundle": "hero",
               "values": {
                 "field_kicker": "Error 404",
-                "field_heading": "This page is not here",
-                "field_lead": "It may have moved, or the address has a typo. Try the home page or the texts.",
+                "field_heading": "This page doesn't exist",
+                "field_lead": "It may have moved, or there may be a typo in the address. Try the home page or the articles.",
                 "field_links": [
                   {
-                    "uri": {
-                      "@ref": "node:home"
-                    },
+                    "uri": "internal:/",
                     "title": "Home page"
                   },
                   {
                     "uri": {
                       "@ref": "node:writing"
                     },
-                    "title": "Texts"
+                    "title": "Articles"
                   }
                 ]
               }
@@ -312,8 +308,8 @@
         "status": true,
         "path": "/writing",
         "field_metatags": {
-          "title": "Writing – texts about law",
-          "description": "Short student texts about law. They are not legal advice."
+          "title": "Writing – articles on law | [site:name]",
+          "description": "Short student articles on law. They are not legal advice."
         },
         "field_sections": [
           {
@@ -321,7 +317,7 @@
               "bundle": "hero",
               "values": {
                 "field_kicker": "Writing",
-                "field_heading": "Texts about law",
+                "field_heading": "Writing on law",
                 "field_lead": "[DOPLNIT: what I write about and for whom – two sentences]"
               }
             }
@@ -331,7 +327,7 @@
               "bundle": "article_list",
               "values": {
                 "field_anchor": "texty",
-                "field_heading": "All texts",
+                "field_heading": "All articles",
                 "field_count": 0
               }
             }
@@ -349,7 +345,8 @@
         "status": true,
         "path": "/privacy",
         "field_metatags": {
-          "title": "Personal data and cookies"
+          "title": "Personal data and cookies | [site:name]",
+          "description": "How the website adam.holoubek.com handles personal data and cookies."
         },
         "field_sections": [
           {
@@ -372,7 +369,7 @@
                 "field_anchor": "osobni-udaje",
                 "field_heading": "Personal data",
                 "field_body": {
-                  "value": "<p>When you write to me using the contact form or by email, I process your name, email address and the message – only to be able to reply. Messages from the form are not stored on the website; they arrive by email.</p><p>[DOPLNIT: how long I keep messages, the legal basis and your rights – have the text checked]</p>",
+                  "value": "<p>When you write to me using the contact form or by email, I process your name, email address and the message – only to be able to reply. Messages from the form are not stored on the website; they arrive by email.</p><p>The website keeps a technical log (IP address and time; when the form is sent, also the sender's name and email) for security and to protect the form from abuse. [DOPLNIT: how long the log is kept]</p><p>The website is hosted by [DOPLNIT: hosting provider]; emails are received by [DOPLNIT: email provider]. Legal basis: [DOPLNIT: legal basis of the processing]. I keep messages for [DOPLNIT: how long].</p><p>You have the right to access your data, to have it corrected or erased, to restrict the processing and to object to it. You can lodge a complaint with the Czech Office for Personal Data Protection (ÚOOÚ). [DOPLNIT: have the text checked]</p>",
                   "format": "simple_text"
                 }
               }
@@ -385,7 +382,7 @@
                 "field_anchor": "cookies",
                 "field_heading": "Cookies",
                 "field_body": {
-                  "value": "<p>This website uses no analytics or advertising cookies and does not track visits. A technical cookie is stored only for the logged-in administrators of the website.</p>",
+                  "value": "<p>This website uses no analytics or advertising cookies and does not track visits. A strictly necessary session cookie is set only for the logged-in administrators of the website and, briefly, for anyone who sends the contact form (to show the confirmation).</p>",
                   "format": "simple_text"
                 }
               }
@@ -443,9 +440,7 @@
       "values": {
         "menu_name": "main",
         "link": {
-          "uri": {
-            "@ref": "node:home"
-          },
+          "uri": "internal:/",
           "options": {
             "fragment": "studium"
           }
@@ -478,9 +473,7 @@
       "values": {
         "menu_name": "main",
         "link": {
-          "uri": {
-            "@ref": "node:home"
-          },
+          "uri": "internal:/",
           "options": {
             "fragment": "kontakt"
           }

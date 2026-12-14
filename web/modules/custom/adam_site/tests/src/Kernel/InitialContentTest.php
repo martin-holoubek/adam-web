@@ -8,10 +8,14 @@ use Drupal\adam_site\Hook\SeoHooks;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
+use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
+use Drupal\taxonomy\TermInterface;
 use Drupal\Tests\adam_site\Traits\SyncConfigTrait;
+use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
+use Drupal\user\RoleInterface;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -135,6 +139,14 @@ final class InitialContentTest extends KernelTestBase {
     $links = $storage->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'main']);
     $main = array_filter($this->source['entities'], static fn (array $entity) => str_starts_with($entity['key'], 'menu_link_content:main:'));
     $this->assertCount(count($main), $links);
+    foreach ($links as $link) {
+      $this->assertInstanceOf(MenuLinkContentInterface::class, $link);
+      $url = $link->getUrlObject();
+      if ($url->getOption('fragment')) {
+        // A section of the home page: the front page, not its node path.
+        $this->assertSame('<front>', $url->getRouteName());
+      }
+    }
     $blocks = $storage->getStorage('block_content')->loadByProperties(['type' => 'site_info']);
     $block = reset($blocks);
     $this->assertNotFalse($block);
@@ -153,6 +165,8 @@ final class InitialContentTest extends KernelTestBase {
    */
   public function testBlogPosting(): void {
     $this->import();
+    // Visitors may view published content, as on the site.
+    Role::create(['id' => RoleInterface::ANONYMOUS_ID, 'label' => 'Anonymous user'])->grantPermission('access content')->save();
     $hooks = new SeoHooks($this->container->get('entity_type.manager'));
     $article = Node::load($this->articleId());
     $this->assertInstanceOf(NodeInterface::class, $article);
@@ -178,6 +192,18 @@ final class InitialContentTest extends KernelTestBase {
     $this->assertIsArray($english);
     $this->assertSame('en', $english['inLanguage']);
     $this->assertSame('Sample', $english['keywords']);
+
+    // A tag that the visitor may not see is left out.
+    $tag = $article->get('field_tags')->entity;
+    $this->assertInstanceOf(TermInterface::class, $tag);
+    $tag->setUnpublished()->save();
+    // As on a new request: access results are cached per request.
+    $this->container->get('entity_type.manager')->getAccessControlHandler('taxonomy_term')->resetCache();
+    $hidden = $hooks->blogPosting($article, [$owner], $cacheability = new CacheableMetadata());
+    $this->assertIsArray($hidden);
+    $this->assertArrayNotHasKey('keywords', $hidden);
+    $this->assertContains('user.permissions', $cacheability->getCacheContexts());
+    $tag->setPublished()->save();
 
     // Without the site owner there is no author, so no item.
     $this->assertNull($hooks->blogPosting($article, [], new CacheableMetadata()));

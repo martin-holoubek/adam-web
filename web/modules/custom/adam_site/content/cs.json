@@ -18,7 +18,7 @@
         "info": "Údaje o webu",
         "field_name": "Adam Holoubek",
         "field_job_title": "Student práv",
-        "field_tagline": "Student 2. ročníku Právnické fakulty Masarykovy univerzity",
+        "field_tagline": "Student 2. ročníku Právnické fakulty Masarykovy univerzity",
         "field_email": "adam@holoubek.com",
         "field_footer_note": "Nejsem advokát a neposkytuji právní služby – texty na tomto webu jsou studentské poznámky, ne právní rady.",
         "field_affiliation": {
@@ -38,21 +38,19 @@
         "path": "/",
         "field_metatags": {
           "title": "Adam Holoubek – student práv, Právnická fakulta MU",
-          "description": "Adam Holoubek, student 2. ročníku Právnické fakulty Masarykovy univerzity: studium, zkušenosti, texty o právu a kontakt."
+          "description": "Adam Holoubek, student 2. ročníku Právnické fakulty Masarykovy univerzity: studium, zkušenosti, články o právu a kontakt."
         },
         "field_sections": [
           {
             "@inline": {
               "bundle": "hero",
               "values": {
-                "field_kicker": "Právnická fakulta Masarykovy univerzity · 2. ročník",
+                "field_kicker": "Právnická fakulta Masarykovy univerzity · 2. ročník",
                 "field_heading": "Adam Holoubek",
-                "field_lead": "Student 2. ročníku Právnické fakulty Masarykovy univerzity. [DOPLNIT: jedna věta o tom, kam mířím – advokacie, justice, firma nebo státní správa]",
+                "field_lead": "Student 2. ročníku Právnické fakulty Masarykovy univerzity. [DOPLNIT: jedna věta o tom, kam mířím – advokacie, justice, firma nebo státní správa]",
                 "field_links": [
                   {
-                    "uri": {
-                      "@ref": "node:home"
-                    },
+                    "uri": "internal:/",
                     "title": "Napište mi",
                     "options": {
                       "fragment": "kontakt"
@@ -126,7 +124,7 @@
                         "field_period": "[DOPLNIT: od roku] – dosud",
                         "field_heading": "[DOPLNIT: studijní program]",
                         "field_organization": "Právnická fakulta Masarykovy univerzity",
-                        "field_text": "2. ročník"
+                        "field_text": "2. ročník"
                       }
                     }
                   },
@@ -192,7 +190,7 @@
               "bundle": "facts",
               "values": {
                 "field_anchor": "jazyky",
-                "field_kicker": "Jazyky a dovednosti",
+                "field_kicker": "Dovednosti",
                 "field_heading": "Jazyky a dovednosti",
                 "field_items": [
                   {
@@ -223,13 +221,13 @@
               "values": {
                 "field_anchor": "pisu",
                 "field_kicker": "Píšu",
-                "field_heading": "Poslední texty",
+                "field_heading": "Nejnovější články",
                 "field_count": 3,
                 "field_link": {
                   "uri": {
                     "@ref": "node:writing"
                   },
-                  "title": "Všechny texty"
+                  "title": "Všechny články"
                 }
               }
             }
@@ -240,7 +238,7 @@
               "values": {
                 "field_anchor": "zivotopis",
                 "field_kicker": "Životopis",
-                "field_heading": "Životopis",
+                "field_heading": "Životopis v PDF",
                 "field_body": {
                   "value": "<p>Životopis ve formátu PDF bude ke stažení tady – bez adresy a telefonu. [DOPLNIT: PDF životopisu]</p>",
                   "format": "simple_text"
@@ -255,7 +253,7 @@
                 "field_anchor": "kontakt",
                 "field_kicker": "Kontakt",
                 "field_heading": "Napište mi",
-                "field_lead": "Napište mi přes formulář nebo e-mailem."
+                "field_lead": "Napište mi přes formulář nebo e-mailem. Právní rady neposkytuji – s konkrétním právním problémem se prosím obraťte na advokáta. [DOPLNIT: odkaz na profil LinkedIn – pole LinkedIn v Údajích o webu]"
               }
             }
           }
@@ -272,7 +270,7 @@
         "status": true,
         "path": "/stranka-nenalezena",
         "field_metatags": {
-          "title": "Stránka nenalezena"
+          "title": "Stránka nenalezena | [site:name]"
         },
         "field_sections": [
           {
@@ -281,19 +279,17 @@
               "values": {
                 "field_kicker": "Chyba 404",
                 "field_heading": "Tahle stránka tu není",
-                "field_lead": "Možná se přesunula, nebo je v adrese překlep. Zkuste úvodní stránku nebo texty.",
+                "field_lead": "Možná se přesunula, nebo je v adrese překlep. Zkuste úvodní stránku nebo články.",
                 "field_links": [
                   {
-                    "uri": {
-                      "@ref": "node:home"
-                    },
+                    "uri": "internal:/",
                     "title": "Úvodní stránka"
                   },
                   {
                     "uri": {
                       "@ref": "node:writing"
                     },
-                    "title": "Texty"
+                    "title": "Články"
                   }
                 ]
               }
@@ -312,8 +308,8 @@
         "status": true,
         "path": "/pisu",
         "field_metatags": {
-          "title": "Píšu – texty o právu",
-          "description": "Krátké studentské texty o právu. Nejsou to právní rady."
+          "title": "Píšu – články o právu | [site:name]",
+          "description": "Krátké studentské články o právu. Nejsou to právní rady."
         },
         "field_sections": [
           {
@@ -321,7 +317,7 @@
               "bundle": "hero",
               "values": {
                 "field_kicker": "Píšu",
-                "field_heading": "Texty o právu",
+                "field_heading": "Články o právu",
                 "field_lead": "[DOPLNIT: o čem píšu a pro koho – dvě věty]"
               }
             }
@@ -331,7 +327,7 @@
               "bundle": "article_list",
               "values": {
                 "field_anchor": "texty",
-                "field_heading": "Všechny texty",
+                "field_heading": "Všechny články",
                 "field_count": 0
               }
             }
@@ -349,7 +345,8 @@
         "status": true,
         "path": "/osobni-udaje",
         "field_metatags": {
-          "title": "Osobní údaje a cookies"
+          "title": "Osobní údaje a cookies | [site:name]",
+          "description": "Jak web adam.holoubek.com zachází s osobními údaji a cookies."
         },
         "field_sections": [
           {
@@ -372,7 +369,7 @@
                 "field_anchor": "osobni-udaje",
                 "field_heading": "Ochrana osobních údajů",
                 "field_body": {
-                  "value": "<p>Když mi napíšete přes kontaktní formulář nebo e-mailem, zpracovávám vaše jméno, e-mailovou adresu a obsah zprávy – jen abych vám mohl odpovědět. Zprávy z formuláře se na webu neukládají, přicházejí e-mailem.</p><p>[DOPLNIT: jak dlouho zprávy uchovávám, právní základ a vaše práva – text nechat zkontrolovat]</p>",
+                  "value": "<p>Když mi napíšete přes kontaktní formulář nebo e-mailem, zpracovávám vaše jméno, e-mailovou adresu a obsah zprávy – jen abych vám mohl odpovědět. Zprávy z formuláře se na webu neukládají, přicházejí e-mailem.</p><p>Web vede technický záznam provozu (IP adresa a čas; při odeslání formuláře i jméno a e-mail odesílatele) kvůli bezpečnosti a ochraně formuláře před zneužitím. [DOPLNIT: jak dlouho se záznamy uchovávají]</p><p>Web běží u [DOPLNIT: poskytovatel hostingu]; e-maily přijímá [DOPLNIT: poskytovatel e-mailové schránky]. Právní základ: [DOPLNIT: právní základ zpracování]. Zprávy uchovávám [DOPLNIT: jak dlouho].</p><p>Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování a právo vznést námitku. Stížnost můžete podat u Úřadu pro ochranu osobních údajů. [DOPLNIT: text nechat zkontrolovat]</p>",
                   "format": "simple_text"
                 }
               }
@@ -385,7 +382,7 @@
                 "field_anchor": "cookies",
                 "field_heading": "Cookies",
                 "field_body": {
-                  "value": "<p>Web nepoužívá analytické ani reklamní cookies a neměří návštěvnost. Technickou cookie ukládá jen přihlášeným správcům webu.</p>",
+                  "value": "<p>Web nepoužívá analytické ani reklamní cookies a neměří návštěvnost. Technicky nezbytnou cookie relace dostanou jen přihlášení správci webu a na chvíli i ten, kdo odešle kontaktní formulář (kvůli zobrazení potvrzení).</p>",
                   "format": "simple_text"
                 }
               }
@@ -443,9 +440,7 @@
       "values": {
         "menu_name": "main",
         "link": {
-          "uri": {
-            "@ref": "node:home"
-          },
+          "uri": "internal:/",
           "options": {
             "fragment": "studium"
           }
@@ -478,9 +473,7 @@
       "values": {
         "menu_name": "main",
         "link": {
-          "uri": {
-            "@ref": "node:home"
-          },
+          "uri": "internal:/",
           "options": {
             "fragment": "kontakt"
           }
