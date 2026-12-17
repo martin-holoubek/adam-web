@@ -3026,7 +3026,7 @@
             "dist": {
                 "type": "path",
                 "url": "/packages/drupal-theme-ink",
-                "reference": "e67cae1a12b9bbe88e6454e4df09ee4faca3b43d"
+                "reference": "d527a76fa939502e98d1131ccdb5920ad882ee0a"
             },
             "require": {
                 "drupal/core": "^11.4 || ^12",
