@@ -6,11 +6,14 @@ namespace Drupal\Tests\adam_site\Kernel;
 
 use Drupal\adam_site\Hook\SeoHooks;
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Entity\FieldableEntityInterface;
+use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\Tests\adam_site\Traits\SyncConfigTrait;
 use Drupal\user\Entity\Role;
@@ -20,10 +23,12 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 // cspell:ignore stitek ukazka pisu zástupný neposkytuji právní služby Ukázka
+// cspell:ignore zajmy praxe zivotopis ukazkovy clanek zastupny
 /**
  * Tests the initial content and the structured data of its articles.
  *
- * The content model comes from config/sync, the content from content/*.json.
+ * The content model comes from config/sync, the content from content/*.json,
+ * the sample articles of local development from content-samples/*.json.
  */
 #[Group('adam_site')]
 #[RunTestsInSeparateProcesses]
@@ -38,7 +43,7 @@ final class InitialContentTest extends KernelTestBase {
     'system', 'user', 'field', 'text', 'options', 'link', 'file', 'image', 'media', 'taxonomy', 'node', 'path',
     'path_alias', 'language', 'content_translation', 'block_content', 'menu_link_content', 'filter',
     'token', 'metatag', 'paragraphs', 'entity_reference_revisions', 'holmartis_typography',
-    'holmartis_content_seed', 'adam_site',
+    'holmartis_content_seed', 'ctools', 'pathauto', 'adam_site',
   ];
 
   /**
@@ -59,7 +64,7 @@ final class InitialContentTest extends KernelTestBase {
     }
     $this->installSchema('file', ['file_usage']);
     $this->installSchema('node', ['node_access']);
-    $this->installConfig(['system', 'filter', 'node', 'language', 'holmartis_typography']);
+    $this->installConfig(['system', 'filter', 'node', 'language', 'holmartis_typography', 'pathauto']);
     // The import runs as user 1, who exists on every installed site.
     User::create(['uid' => 1, 'name' => 'admin', 'status' => 1])->save();
     $czech = ConfigurableLanguage::createFromLangcode('cs');
@@ -86,6 +91,7 @@ final class InitialContentTest extends KernelTestBase {
       'field.field.block_content.',
       'field.field.media.',
       'language.content_settings.',
+      'pathauto.pattern.',
     ]);
     $path = $this->container->get('extension.list.module')->getPath('adam_site');
     $this->source = json_decode((string) file_get_contents($path . '/content/cs.json'), TRUE, 512, JSON_THROW_ON_ERROR);
@@ -114,33 +120,44 @@ final class InitialContentTest extends KernelTestBase {
       $this->assertEqualsCanonicalizing(['cs', 'en'], array_keys($section->getTranslationLanguages()));
     }
 
-    // Translated URL aliases without the language prefix, also of the tag.
+    // Translated URL aliases without the language prefix.
     $aliases = $this->container->get('path_alias.manager');
     $writing = $this->fixedId('node:writing');
     $this->assertSame('/pisu', $aliases->getAliasByPath('/node/' . $writing, 'cs'));
     $this->assertSame('/writing', $aliases->getAliasByPath('/node/' . $writing, 'en'));
     $storage = $this->container->get('entity_type.manager');
-    $terms = $storage->getStorage('taxonomy_term')->loadMultiple();
-    $this->assertCount($this->countSource('taxonomy_term'), $terms);
-    $tag = reset($terms);
-    $this->assertNotFalse($tag);
-    $this->assertSame('/pisu/stitek/ukazka', $aliases->getAliasByPath('/taxonomy/term/' . $tag->id(), 'cs'));
-    $this->assertSame('/writing/tag/sample', $aliases->getAliasByPath('/taxonomy/term/' . $tag->id(), 'en'));
 
-    // The sample articles are marked as placeholders in both languages.
+    // No articles and no tags: those come from the editor (or, locally, from
+    // the samples).
+    $this->assertSame(0, $this->countSource('taxonomy_term'));
+    $this->assertEmpty($storage->getStorage('taxonomy_term')->loadMultiple());
+    $this->assertEmpty($storage->getStorage('node')->loadByProperties(['type' => 'article']));
+
+    // Sections without known content are unpublished in both languages, and
+    // nothing published shows a [DOPLNIT] hint.
+    $hidden = [];
+    foreach ($sections as $section) {
+      $this->assertInstanceOf(ParagraphInterface::class, $section);
+      $this->assertSame($section->isPublished(), $section->getTranslation('en')->isPublished());
+      if (!$section->isPublished()) {
+        $hidden[] = $section->get('field_anchor')->value;
+      }
+    }
+    $this->assertSame(['zajmy', 'praxe', 'zivotopis'], $hidden);
     foreach (Node::loadMultiple() as $node) {
-      if ($node->bundle() === 'article') {
-        $this->assertStringContainsString('zástupný text', (string) $node->label());
-        $this->assertStringContainsString('placeholder', (string) $node->getTranslation('en')->label());
+      foreach (['cs', 'en'] as $langcode) {
+        $this->assertNoHint($node->getTranslation($langcode), $node->label() . " ($langcode)");
       }
     }
 
-    // Menus and the site information: no address and no phone number.
+    // Menus and the site information: no address and no phone number. The
+    // link to the articles is off until the first article.
     $links = $storage->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'main']);
     $main = array_filter($this->source['entities'], static fn (array $entity) => str_starts_with($entity['key'], 'menu_link_content:main:'));
     $this->assertCount(count($main), $links);
     foreach ($links as $link) {
       $this->assertInstanceOf(MenuLinkContentInterface::class, $link);
+      $this->assertSame($link->getTitle() !== 'Píšu', $link->isEnabled(), $link->getTitle());
       $url = $link->getUrlObject();
       if ($url->getOption('fragment')) {
         // A section of the home page: the front page, not its node path.
@@ -161,10 +178,39 @@ final class InitialContentTest extends KernelTestBase {
   }
 
   /**
+   * The sample articles exist only where settings.php enables them.
+   */
+  public function testSamples(): void {
+    $this->import();
+    $this->assertStringContainsString('skipped', adam_site_deploy_sample_content());
+    $this->assertEmpty($this->container->get('entity_type.manager')->getStorage('node')->loadByProperties(['type' => 'article']));
+
+    $this->importSamples();
+    $articles = $this->container->get('entity_type.manager')->getStorage('node')->loadByProperties(['type' => 'article']);
+    $this->assertCount(2, $articles);
+    foreach ($articles as $article) {
+      // Marked as placeholders in both languages.
+      $this->assertStringContainsString('zástupný text', (string) $article->label());
+      $this->assertStringContainsString('placeholder', (string) $article->getTranslation('en')->label());
+    }
+    // URL aliases from the patterns of Pathauto, per language.
+    $aliases = $this->container->get('path_alias.manager');
+    $article = reset($articles);
+    $this->assertMatchesRegularExpression('#^/pisu/ukazkovy-clanek-\d-zastupny-text$#', $aliases->getAliasByPath('/node/' . $article->id(), 'cs'));
+    $this->assertMatchesRegularExpression('#^/writing/sample-article-\d-placeholder-text$#', $aliases->getAliasByPath('/node/' . $article->id(), 'en'));
+    $terms = $this->container->get('entity_type.manager')->getStorage('taxonomy_term')->loadMultiple();
+    $tag = reset($terms);
+    $this->assertInstanceOf(TermInterface::class, $tag);
+    $this->assertSame('/pisu/stitek/ukazka', $aliases->getAliasByPath('/taxonomy/term/' . $tag->id(), 'cs'));
+    $this->assertSame('/writing/tag/sample', $aliases->getAliasByPath('/taxonomy/term/' . $tag->id(), 'en'));
+  }
+
+  /**
    * Tests the BlogPosting of an article.
    */
   public function testBlogPosting(): void {
     $this->import();
+    $this->importSamples();
     // Visitors may view published content, as on the site.
     Role::create(['id' => RoleInterface::ANONYMOUS_ID, 'label' => 'Anonymous user'])->grantPermission('access content')->save();
     $hooks = new SeoHooks($this->container->get('entity_type.manager'));
@@ -223,6 +269,44 @@ final class InitialContentTest extends KernelTestBase {
   private function import(): void {
     $this->container->get('module_handler')->loadInclude('adam_site', 'php', 'adam_site.deploy');
     $this->assertStringContainsString('imported', adam_site_deploy_initial_content());
+  }
+
+  /**
+   * Runs the deploy hook of the sample articles, enabled as in Docker.
+   */
+  private function importSamples(): void {
+    $this->setSetting('adam_site_sample_content', TRUE);
+    $this->assertStringContainsString('imported', adam_site_deploy_sample_content());
+  }
+
+  /**
+   * Asserts that no published text of an entity shows a [DOPLNIT] hint.
+   *
+   * Unpublished paragraphs keep their hints for the editor; published ones
+   * are checked with their items.
+   */
+  private function assertNoHint(FieldableEntityInterface $entity, string $label): void {
+    foreach ($entity->getFields() as $name => $items) {
+      if (!$items instanceof FieldItemListInterface) {
+        continue;
+      }
+      if ($items->getFieldDefinition()->getType() === 'entity_reference_revisions') {
+        foreach ($items->referencedEntities() as $child) {
+          if ($child instanceof ParagraphInterface && $child->isPublished()) {
+            $langcode = $entity->language()->getId();
+            $this->assertNoHint($child->hasTranslation($langcode) ? $child->getTranslation($langcode) : $child, "$label/$name");
+          }
+        }
+        continue;
+      }
+      foreach ($items->getValue() as $value) {
+        foreach ((array) $value as $property) {
+          if (is_string($property)) {
+            $this->assertStringNotContainsString('[DOPLNIT', $property, "$label: $name");
+          }
+        }
+      }
+    }
   }
 
   /**

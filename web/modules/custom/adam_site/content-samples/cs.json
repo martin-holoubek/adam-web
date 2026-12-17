@@ -1,0 +1,54 @@
+{
+  "langcode": "cs",
+  "entities": [
+    {
+      "key": "taxonomy_term:tags:sample",
+      "entity_type": "taxonomy_term",
+      "bundle": "tags",
+      "values": {
+        "name": "Ukázka",
+        "path": "/pisu/stitek/ukazka"
+      }
+    },
+    {
+      "key": "node:sample-1",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Ukázkový článek 1 – zástupný text",
+        "status": true,
+        "created": 1796115600,
+        "field_summary": "Ukázka – zástupný text, který ukazuje vzhled článku. [DOPLNIT: shrnutí článku]",
+        "field_body": {
+          "value": "<p>Toto je ukázkový článek se zástupným textem. Ukazuje, jak bude vypadat skutečný text, který napíše Adam. [DOPLNIT: text článku]</p><h2>Mezititulek</h2><p>Odstavec zástupného textu. Text na tomto webu nebude právní radou.</p><blockquote><p>Ukázka citace – zástupný text.</p></blockquote><h3>Menší mezititulek</h3><ul><li>První bod zástupného textu</li><li>Druhý bod zástupného textu</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:sample-2",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Ukázkový článek 2 – zástupný text",
+        "status": true,
+        "created": 1796720400,
+        "field_summary": "Ukázka – zástupný text, který ukazuje vzhled článku. [DOPLNIT: shrnutí článku]",
+        "field_body": {
+          "value": "<p>Toto je ukázkový článek se zástupným textem. Ukazuje, jak bude vypadat skutečný text, který napíše Adam. [DOPLNIT: text článku]</p><h2>Mezititulek</h2><p>Odstavec zástupného textu. Text na tomto webu nebude právní radou.</p><blockquote><p>Ukázka citace – zástupný text.</p></blockquote><h3>Menší mezititulek</h3><ul><li>První bod zástupného textu</li><li>Druhý bod zástupného textu</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    }
+  ]
+}

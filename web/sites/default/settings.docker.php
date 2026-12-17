@@ -42,6 +42,10 @@ $settings['trusted_host_patterns'][] = '^localhost$';
 // by this name.
 $settings['trusted_host_patterns'][] = '^host\.docker\.internal$';
 
+// Sample articles of local development (adam_site_deploy_sample_content()):
+// never on the hosting.
+$settings['adam_site_sample_content'] = TRUE;
+
 // Development: show all errors, keep the bind-mounted files writable.
 $config['system.logging']['error_level'] = 'verbose';
 $settings['skip_permissions_hardening'] = TRUE;

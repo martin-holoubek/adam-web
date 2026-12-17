@@ -1,0 +1,54 @@
+{
+  "langcode": "en",
+  "entities": [
+    {
+      "key": "taxonomy_term:tags:sample",
+      "entity_type": "taxonomy_term",
+      "bundle": "tags",
+      "values": {
+        "name": "Sample",
+        "path": "/writing/tag/sample"
+      }
+    },
+    {
+      "key": "node:sample-1",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Sample article 1 – placeholder text",
+        "status": true,
+        "created": 1796115600,
+        "field_summary": "Sample – placeholder text that shows how an article looks. [DOPLNIT: summary of the article]",
+        "field_body": {
+          "value": "<p>This is a sample article with placeholder text. It shows how a real text written by Adam will look. [DOPLNIT: text of the article]</p><h2>Subheading</h2><p>A paragraph of placeholder text. Texts on this website are not legal advice.</p><blockquote><p>A sample quotation – placeholder text.</p></blockquote><h3>Smaller subheading</h3><ul><li>First point of placeholder text</li><li>Second point of placeholder text</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    },
+    {
+      "key": "node:sample-2",
+      "entity_type": "node",
+      "bundle": "article",
+      "values": {
+        "title": "Sample article 2 – placeholder text",
+        "status": true,
+        "created": 1796720400,
+        "field_summary": "Sample – placeholder text that shows how an article looks. [DOPLNIT: summary of the article]",
+        "field_body": {
+          "value": "<p>This is a sample article with placeholder text. It shows how a real text written by Adam will look. [DOPLNIT: text of the article]</p><h2>Subheading</h2><p>A paragraph of placeholder text. Texts on this website are not legal advice.</p><blockquote><p>A sample quotation – placeholder text.</p></blockquote><h3>Smaller subheading</h3><ul><li>First point of placeholder text</li><li>Second point of placeholder text</li></ul>",
+          "format": "article_text"
+        },
+        "field_tags": [
+          {
+            "@ref": "taxonomy_term:tags:sample"
+          }
+        ]
+      }
+    }
+  ]
+}

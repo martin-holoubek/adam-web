@@ -2,15 +2,6 @@
   "langcode": "cs",
   "entities": [
     {
-      "key": "taxonomy_term:tags:sample",
-      "entity_type": "taxonomy_term",
-      "bundle": "tags",
-      "values": {
-        "name": "Ukázka",
-        "path": "/pisu/stitek/ukazka"
-      }
-    },
-    {
       "key": "block_content:site_info",
       "entity_type": "block_content",
       "bundle": "site_info",
@@ -47,7 +38,7 @@
               "values": {
                 "field_kicker": "Právnická fakulta Masarykovy univerzity · 2. ročník",
                 "field_heading": "Adam Holoubek",
-                "field_lead": "Student 2. ročníku Právnické fakulty Masarykovy univerzity. [DOPLNIT: jedna věta o tom, kam mířím – advokacie, justice, firma nebo státní správa]",
+                "field_lead": "Student 2. ročníku Právnické fakulty Masarykovy univerzity. Zajímá mě právo a spravedlnost v celé šíři – specializaci si teprve vybírám.",
                 "field_links": [
                   {
                     "uri": "internal:/",
@@ -57,10 +48,11 @@
                     }
                   },
                   {
-                    "uri": {
-                      "@ref": "node:writing"
-                    },
-                    "title": "Co píšu"
+                    "uri": "internal:/",
+                    "title": "Studium a zkušenosti",
+                    "options": {
+                      "fragment": "studium"
+                    }
                   }
                 ]
               }
@@ -105,7 +97,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "status": false
               }
             }
           },
@@ -121,10 +114,10 @@
                     "@inline": {
                       "bundle": "timeline_item",
                       "values": {
-                        "field_period": "[DOPLNIT: od roku] – dosud",
-                        "field_heading": "[DOPLNIT: studijní program]",
+                        "field_period": "2025 – dosud",
+                        "field_heading": "Právo a právní věda",
                         "field_organization": "Právnická fakulta Masarykovy univerzity",
-                        "field_text": "2. ročník"
+                        "field_text": "Magisterský studijní program, prezenční studium."
                       }
                     }
                   },
@@ -134,7 +127,8 @@
                       "values": {
                         "field_period": "[DOPLNIT: rok]",
                         "field_heading": "[DOPLNIT: seminář, kurz nebo letní škola]",
-                        "field_organization": "[DOPLNIT: kde]"
+                        "field_organization": "[DOPLNIT: kde]",
+                        "status": false
                       }
                     }
                   }
@@ -160,7 +154,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "status": false
               }
             }
           },
@@ -169,15 +164,15 @@
               "bundle": "timeline",
               "values": {
                 "field_anchor": "aktivity",
-                "field_heading": "Soutěže, spolky a dobrovolnictví",
+                "field_kicker": "Mimo výuku",
+                "field_heading": "Spolky a aktivity",
                 "field_items": [
                   {
                     "@inline": {
                       "bundle": "timeline_item",
                       "values": {
-                        "field_period": "[DOPLNIT: rok]",
-                        "field_heading": "[DOPLNIT: soutěž (např. moot court), spolek nebo dobrovolnictví]",
-                        "field_organization": "[DOPLNIT: pořadatel]"
+                        "field_heading": "ELSA Brno, z.s.",
+                        "field_organization": "European Law Students' Association"
                       }
                     }
                   }
@@ -191,14 +186,23 @@
               "values": {
                 "field_anchor": "jazyky",
                 "field_kicker": "Dovednosti",
-                "field_heading": "Jazyky a dovednosti",
+                "field_heading": "Jazyky",
                 "field_items": [
                   {
                     "@inline": {
                       "bundle": "fact",
                       "values": {
-                        "field_label": "Jazyky",
-                        "field_value": "[DOPLNIT: jazyky a úroveň]"
+                        "field_label": "Angličtina",
+                        "field_value": "C1"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "fact",
+                      "values": {
+                        "field_label": "Němčina",
+                        "field_value": "B1"
                       }
                     }
                   },
@@ -207,7 +211,8 @@
                       "bundle": "fact",
                       "values": {
                         "field_label": "Dovednosti",
-                        "field_value": "[DOPLNIT: dovednosti]"
+                        "field_value": "[DOPLNIT: dovednosti]",
+                        "status": false
                       }
                     }
                   }
@@ -242,7 +247,8 @@
                 "field_body": {
                   "value": "<p>Životopis ve formátu PDF bude ke stažení tady – bez adresy a telefonu. [DOPLNIT: PDF životopisu]</p>",
                   "format": "simple_text"
-                }
+                },
+                "status": false
               }
             }
           },
@@ -253,7 +259,7 @@
                 "field_anchor": "kontakt",
                 "field_kicker": "Kontakt",
                 "field_heading": "Napište mi",
-                "field_lead": "Napište mi přes formulář nebo e-mailem. Právní rady neposkytuji – s konkrétním právním problémem se prosím obraťte na advokáta. [DOPLNIT: odkaz na profil LinkedIn – pole LinkedIn v Údajích o webu]"
+                "field_lead": "Napište mi přes formulář nebo e-mailem. Právní rady neposkytuji – s konkrétním právním problémem se prosím obraťte na advokáta."
               }
             }
           }
@@ -318,7 +324,7 @@
               "values": {
                 "field_kicker": "Píšu",
                 "field_heading": "Články o právu",
-                "field_lead": "[DOPLNIT: o čem píšu a pro koho – dvě věty]"
+                "field_lead": "Články a poznámky ze studia práva."
               }
             }
           },
@@ -369,7 +375,7 @@
                 "field_anchor": "osobni-udaje",
                 "field_heading": "Ochrana osobních údajů",
                 "field_body": {
-                  "value": "<p>Když mi napíšete přes kontaktní formulář nebo e-mailem, zpracovávám vaše jméno, e-mailovou adresu a obsah zprávy – jen abych vám mohl odpovědět. Zprávy z formuláře se na webu neukládají, přicházejí e-mailem.</p><p>Web vede technický záznam provozu (IP adresa a čas; při odeslání formuláře i jméno a e-mail odesílatele) kvůli bezpečnosti a ochraně formuláře před zneužitím. [DOPLNIT: jak dlouho se záznamy uchovávají]</p><p>Web běží u [DOPLNIT: poskytovatel hostingu]; e-maily přijímá [DOPLNIT: poskytovatel e-mailové schránky]. Právní základ: [DOPLNIT: právní základ zpracování]. Zprávy uchovávám [DOPLNIT: jak dlouho].</p><p>Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování a právo vznést námitku. Stížnost můžete podat u Úřadu pro ochranu osobních údajů. [DOPLNIT: text nechat zkontrolovat]</p>",
+                  "value": "<p>Když mi napíšete přes kontaktní formulář nebo e-mailem, zpracovávám vaše jméno, e-mailovou adresu a obsah zprávy – jen abych vám mohl odpovědět. Zprávy z formuláře se na webu neukládají, přicházejí e-mailem.</p><p>Web vede technický záznam provozu kvůli bezpečnosti a ochraně formuláře před zneužitím: IP adresu a čas, při odeslání formuláře i jméno a e-mail odesílatele. Záznam se průběžně přepisuje, web uchovává posledních 1 000 záznamů. Údaje pro omezení počtu odeslaných zpráv a IP adresa robota, který vyplní skryté pole formuláře, se mažou zhruba po hodině. Poskytovatel hostingu může vést vlastní záznamy přístupů k serveru.</p><p>Web i e-mailová schránka běží u společnosti Webglobe. Právním základem zpracování je můj oprávněný zájem odpovědět na vaši zprávu (čl. 6 odst. 1 písm. f) obecného nařízení o ochraně osobních údajů). Zprávy si nechávám jen po dobu potřebnou k jejich vyřízení.</p><p>Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování a právo vznést námitku. Stížnost můžete podat u Úřadu pro ochranu osobních údajů.</p>",
                   "format": "simple_text"
                 }
               }
@@ -387,48 +393,6 @@
                 }
               }
             }
-          }
-        ]
-      }
-    },
-    {
-      "key": "node:sample-1",
-      "entity_type": "node",
-      "bundle": "article",
-      "values": {
-        "title": "Ukázkový článek 1 – zástupný text",
-        "status": true,
-        "created": 1796115600,
-        "path": "/pisu/ukazkovy-clanek-1",
-        "field_summary": "Ukázka – zástupný text, který ukazuje vzhled článku. [DOPLNIT: shrnutí článku]",
-        "field_body": {
-          "value": "<p>Toto je ukázkový článek se zástupným textem. Ukazuje, jak bude vypadat skutečný text, který napíše Adam. [DOPLNIT: text článku]</p><h2>Mezititulek</h2><p>Odstavec zástupného textu. Text na tomto webu nebude právní radou.</p><blockquote><p>Ukázka citace – zástupný text.</p></blockquote><h3>Menší mezititulek</h3><ul><li>První bod zástupného textu</li><li>Druhý bod zástupného textu</li></ul>",
-          "format": "article_text"
-        },
-        "field_tags": [
-          {
-            "@ref": "taxonomy_term:tags:sample"
-          }
-        ]
-      }
-    },
-    {
-      "key": "node:sample-2",
-      "entity_type": "node",
-      "bundle": "article",
-      "values": {
-        "title": "Ukázkový článek 2 – zástupný text",
-        "status": true,
-        "created": 1796720400,
-        "path": "/pisu/ukazkovy-clanek-2",
-        "field_summary": "Ukázka – zástupný text, který ukazuje vzhled článku. [DOPLNIT: shrnutí článku]",
-        "field_body": {
-          "value": "<p>Toto je ukázkový článek se zástupným textem. Ukazuje, jak bude vypadat skutečný text, který napíše Adam. [DOPLNIT: text článku]</p><h2>Mezititulek</h2><p>Odstavec zástupného textu. Text na tomto webu nebude právní radou.</p><blockquote><p>Ukázka citace – zástupný text.</p></blockquote><h3>Menší mezititulek</h3><ul><li>První bod zástupného textu</li><li>Druhý bod zástupného textu</li></ul>",
-          "format": "article_text"
-        },
-        "field_tags": [
-          {
-            "@ref": "taxonomy_term:tags:sample"
           }
         ]
       }
@@ -463,7 +427,8 @@
         },
         "title": "Píšu",
         "weight": 1,
-        "expanded": false
+        "expanded": false,
+        "enabled": false
       }
     },
     {

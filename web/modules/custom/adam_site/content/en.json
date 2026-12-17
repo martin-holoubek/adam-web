@@ -2,15 +2,6 @@
   "langcode": "en",
   "entities": [
     {
-      "key": "taxonomy_term:tags:sample",
-      "entity_type": "taxonomy_term",
-      "bundle": "tags",
-      "values": {
-        "name": "Sample",
-        "path": "/writing/tag/sample"
-      }
-    },
-    {
       "key": "block_content:site_info",
       "entity_type": "block_content",
       "bundle": "site_info",
@@ -47,7 +38,7 @@
               "values": {
                 "field_kicker": "Faculty of Law, Masaryk University · second year",
                 "field_heading": "Adam Holoubek",
-                "field_lead": "Second-year student at the Faculty of Law, Masaryk University. [DOPLNIT: one sentence on where I am heading – a law firm, the courts, a company or public administration]",
+                "field_lead": "Second-year student at the Faculty of Law, Masaryk University. I am interested in law and justice in general – I have not chosen a specific field yet.",
                 "field_links": [
                   {
                     "uri": "internal:/",
@@ -57,10 +48,11 @@
                     }
                   },
                   {
-                    "uri": {
-                      "@ref": "node:writing"
-                    },
-                    "title": "What I write"
+                    "uri": "internal:/",
+                    "title": "Studies and experience",
+                    "options": {
+                      "fragment": "studium"
+                    }
                   }
                 ]
               }
@@ -105,7 +97,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "status": false
               }
             }
           },
@@ -121,10 +114,10 @@
                     "@inline": {
                       "bundle": "timeline_item",
                       "values": {
-                        "field_period": "[DOPLNIT: since] – present",
-                        "field_heading": "[DOPLNIT: study programme]",
+                        "field_period": "2025 – present",
+                        "field_heading": "Law",
                         "field_organization": "Faculty of Law, Masaryk University",
-                        "field_text": "Second year"
+                        "field_text": "Master's degree programme in law, full-time study."
                       }
                     }
                   },
@@ -134,7 +127,8 @@
                       "values": {
                         "field_period": "[DOPLNIT: year]",
                         "field_heading": "[DOPLNIT: seminar, course or summer school]",
-                        "field_organization": "[DOPLNIT: where]"
+                        "field_organization": "[DOPLNIT: where]",
+                        "status": false
                       }
                     }
                   }
@@ -160,7 +154,8 @@
                       }
                     }
                   }
-                ]
+                ],
+                "status": false
               }
             }
           },
@@ -169,15 +164,15 @@
               "bundle": "timeline",
               "values": {
                 "field_anchor": "aktivity",
-                "field_heading": "Competitions, societies and volunteering",
+                "field_kicker": "Outside the classroom",
+                "field_heading": "Societies and activities",
                 "field_items": [
                   {
                     "@inline": {
                       "bundle": "timeline_item",
                       "values": {
-                        "field_period": "[DOPLNIT: year]",
-                        "field_heading": "[DOPLNIT: competition (e.g. a moot court), society or volunteering]",
-                        "field_organization": "[DOPLNIT: organiser]"
+                        "field_heading": "ELSA Brno, z.s.",
+                        "field_organization": "European Law Students' Association"
                       }
                     }
                   }
@@ -191,14 +186,23 @@
               "values": {
                 "field_anchor": "jazyky",
                 "field_kicker": "Skills",
-                "field_heading": "Languages and skills",
+                "field_heading": "Languages",
                 "field_items": [
                   {
                     "@inline": {
                       "bundle": "fact",
                       "values": {
-                        "field_label": "Languages",
-                        "field_value": "[DOPLNIT: languages and level]"
+                        "field_label": "English",
+                        "field_value": "C1"
+                      }
+                    }
+                  },
+                  {
+                    "@inline": {
+                      "bundle": "fact",
+                      "values": {
+                        "field_label": "German",
+                        "field_value": "B1"
                       }
                     }
                   },
@@ -207,7 +211,8 @@
                       "bundle": "fact",
                       "values": {
                         "field_label": "Skills",
-                        "field_value": "[DOPLNIT: skills]"
+                        "field_value": "[DOPLNIT: skills]",
+                        "status": false
                       }
                     }
                   }
@@ -242,7 +247,8 @@
                 "field_body": {
                   "value": "<p>A CV in PDF will be available for download here – without an address and phone number. [DOPLNIT: CV in PDF]</p>",
                   "format": "simple_text"
-                }
+                },
+                "status": false
               }
             }
           },
@@ -253,7 +259,7 @@
                 "field_anchor": "kontakt",
                 "field_kicker": "Contact",
                 "field_heading": "Get in touch",
-                "field_lead": "Write to me using the form or by email. I do not give legal advice – for a specific legal problem, please contact a lawyer. [DOPLNIT: link to the LinkedIn profile – the LinkedIn field of the site information]"
+                "field_lead": "Write to me using the form or by email. I do not give legal advice – for a specific legal problem, please contact a lawyer."
               }
             }
           }
@@ -318,7 +324,7 @@
               "values": {
                 "field_kicker": "Writing",
                 "field_heading": "Writing on law",
-                "field_lead": "[DOPLNIT: what I write about and for whom – two sentences]"
+                "field_lead": "Articles and notes from studying law."
               }
             }
           },
@@ -369,7 +375,7 @@
                 "field_anchor": "osobni-udaje",
                 "field_heading": "Personal data",
                 "field_body": {
-                  "value": "<p>When you write to me using the contact form or by email, I process your name, email address and the message – only to be able to reply. Messages from the form are not stored on the website; they arrive by email.</p><p>The website keeps a technical log (IP address and time; when the form is sent, also the sender's name and email) for security and to protect the form from abuse. [DOPLNIT: how long the log is kept]</p><p>The website is hosted by [DOPLNIT: hosting provider]; emails are received by [DOPLNIT: email provider]. Legal basis: [DOPLNIT: legal basis of the processing]. I keep messages for [DOPLNIT: how long].</p><p>You have the right to access your data, to have it corrected or erased, to restrict the processing and to object to it. You can lodge a complaint with the Czech Office for Personal Data Protection (ÚOOÚ). [DOPLNIT: have the text checked]</p>",
+                  "value": "<p>When you write to me using the contact form or by email, I process your name, email address and the message – only to be able to reply. Messages from the form are not stored on the website; they arrive by email.</p><p>The website keeps a technical log for security and to protect the form from abuse: the IP address and time and, when the form is sent, the sender's name and email. The log is overwritten continuously; the website keeps the last 1,000 entries. The data used to limit the number of messages sent and the IP address of a bot that fills in the hidden field of the form are deleted after about an hour. The hosting provider may keep its own logs of access to the server.</p><p>The website and the mailbox are hosted by Webglobe. The legal basis of the processing is my legitimate interest in replying to your message (Article 6(1)(f) of the General Data Protection Regulation). I keep messages only as long as needed to deal with them.</p><p>You have the right to access your data, to have it corrected or erased, to restrict the processing and to object to it. You can lodge a complaint with the Czech Office for Personal Data Protection (ÚOOÚ).</p>",
                   "format": "simple_text"
                 }
               }
@@ -387,48 +393,6 @@
                 }
               }
             }
-          }
-        ]
-      }
-    },
-    {
-      "key": "node:sample-1",
-      "entity_type": "node",
-      "bundle": "article",
-      "values": {
-        "title": "Sample article 1 – placeholder text",
-        "status": true,
-        "created": 1796115600,
-        "path": "/writing/sample-article-1",
-        "field_summary": "Sample – placeholder text that shows how an article looks. [DOPLNIT: summary of the article]",
-        "field_body": {
-          "value": "<p>This is a sample article with placeholder text. It shows how a real text written by Adam will look. [DOPLNIT: text of the article]</p><h2>Subheading</h2><p>A paragraph of placeholder text. Texts on this website are not legal advice.</p><blockquote><p>A sample quotation – placeholder text.</p></blockquote><h3>Smaller subheading</h3><ul><li>First point of placeholder text</li><li>Second point of placeholder text</li></ul>",
-          "format": "article_text"
-        },
-        "field_tags": [
-          {
-            "@ref": "taxonomy_term:tags:sample"
-          }
-        ]
-      }
-    },
-    {
-      "key": "node:sample-2",
-      "entity_type": "node",
-      "bundle": "article",
-      "values": {
-        "title": "Sample article 2 – placeholder text",
-        "status": true,
-        "created": 1796720400,
-        "path": "/writing/sample-article-2",
-        "field_summary": "Sample – placeholder text that shows how an article looks. [DOPLNIT: summary of the article]",
-        "field_body": {
-          "value": "<p>This is a sample article with placeholder text. It shows how a real text written by Adam will look. [DOPLNIT: text of the article]</p><h2>Subheading</h2><p>A paragraph of placeholder text. Texts on this website are not legal advice.</p><blockquote><p>A sample quotation – placeholder text.</p></blockquote><h3>Smaller subheading</h3><ul><li>First point of placeholder text</li><li>Second point of placeholder text</li></ul>",
-          "format": "article_text"
-        },
-        "field_tags": [
-          {
-            "@ref": "taxonomy_term:tags:sample"
           }
         ]
       }
@@ -463,7 +427,8 @@
         },
         "title": "Writing",
         "weight": 1,
-        "expanded": false
+        "expanded": false,
+        "enabled": false
       }
     },
     {
