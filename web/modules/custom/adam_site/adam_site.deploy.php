@@ -29,7 +29,7 @@ function adam_site_deploy_initial_content(): string {
 }
 
 /**
- * Creates sample articles from content-samples/{cs,en}.json – locally only.
+ * Creates sample articles from content/samples/{cs,en}.json – locally only.
  *
  * Only where settings.php sets $settings['adam_site_sample_content'] = TRUE
  * (the Docker stack: settings.docker.php): two articles marked as
@@ -42,7 +42,7 @@ function adam_site_deploy_sample_content(): string {
     return 'Sample content skipped: not enabled in settings.php.';
   }
   $result = \Drupal::service(ContentSeeder::class)
-    ->import('adam_site_samples', __DIR__ . '/content-samples', ['cs', 'en'], ExistingContent::Allow);
+    ->import('adam_site_samples', __DIR__ . '/content/samples', ['cs', 'en'], ExistingContent::Allow);
   // Pathauto aliases only the default translation of a new entity; the
   // import saves each entity with its translations at once. (An editor saves
   // a translation separately, which Pathauto aliases.)

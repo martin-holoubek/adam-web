@@ -17,8 +17,11 @@ code are in git; a deploy never overwrites the content.
 | Content model | recipes [Holmartis Portfolio](https://github.com/holmartis/drupal-recipe-portfolio) (landing pages built from sections, site information, contact form) and [Holmartis Blog](https://github.com/holmartis/drupal-recipe-blog) (articles with tags and sources, the article list section), applied once; the result is in `config/sync` |
 | Look | theme [Holmartis Ink](https://github.com/holmartis/drupal-theme-ink), a sub-theme of Holmartis Components; follows the light or dark setting of the visitor's device; a profile prints as a CV |
 | Structured data, sitemap | [Holmartis SEO](https://github.com/holmartis/drupal-module-seo): the owner as a `Person` (with the school as `affiliation`), `x-default` English |
-| Site module `adam_site` | the initial content in Czech and English (deploy hook `adam_site_deploy_initial_content`, `content/cs.json` and `content/en.json`; missing facts marked `[DOPLNIT: …]`, two placeholder articles to delete before the launch), the `BlogPosting` of articles (`hook_holmartis_seo_json_ld_alter`) and the autocomplete tokens of the sender fields of the contact form (`hook_form_contact_message_form_alter`) |
-| Content editor | role `content_editor`: landing pages, articles and tags in both languages, the main and footer menus, the site information; the address of their own pages, not the administration of all URL aliases |
+| Site module `adam_site` | the initial content in Czech and English (deploy hook `adam_site_deploy_initial_content`, `content/cs.json` and `content/en.json`): what is known is published; sections and items without known content are unpublished, with `[DOPLNIT: …]` hints for the editor (a test makes sure nothing published shows one). Two placeholder articles and their tag (`content/samples/`) only where `settings.php` sets `$settings['adam_site_sample_content']` – the Docker stack, never the hosting (deploy hook `adam_site_deploy_sample_content`). Also the `BlogPosting` of articles (`hook_holmartis_seo_json_ld_alter`) and the autocomplete tokens of the sender fields of the contact form (`hook_form_contact_message_form_alter`) |
+| Content editor | role `content_editor`: landing pages, articles and tags in both languages, the main and footer menus, the site information; the address of their own pages, not the administration of all URL aliases. Every section and item has a *Published* checkbox: unpublished, it stays in the form and visitors do not see it |
+| URL aliases | [Pathauto](https://www.drupal.org/project/pathauto): articles `/pisu/<title>` and `/writing/<title>`, tags `/pisu/stitek/<name>` and `/writing/tag/<name>`; the editor may change an alias; a changed title adds an alias and keeps the old one working |
+| Contact form | spam protection by [Honeypot](https://www.drupal.org/project/honeypot) – the hidden field only: its time restriction would turn off the page cache of the home page, which shows the form; errors at the fields by the core module Inline Form Errors |
+| Before the launch | the pre-launch gate `assets/prelaunch/` lets only listed addresses see the website, everybody else gets a page of its own with HTTP 503 – [deploy/README.md](deploy/README.md#before-the-website-opens) |
 
 Unneeded parts of the portfolio recipe (case studies, technologies and their section types) are removed. The
 Holmartis packages (`holmartis/drupal-*`, version `1.0.x-dev` until their first release) come from a path
@@ -125,7 +128,8 @@ the extension; words of another language in a file to a `cspell:ignore` comment 
 
 ## Deployment
 
-`deploy/deploy.sh` – see [deploy/README.md](deploy/README.md).
+`deploy/deploy.sh` – see [deploy/README.md](deploy/README.md), including the pre-launch gate
+([Before the website opens](deploy/README.md#before-the-website-opens)).
 
 ## Template
 

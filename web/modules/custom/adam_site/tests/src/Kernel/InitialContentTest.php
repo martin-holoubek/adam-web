@@ -24,11 +24,12 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 // cspell:ignore stitek ukazka pisu zástupný neposkytuji právní služby Ukázka
 // cspell:ignore zajmy praxe zivotopis ukazkovy clanek zastupny
+// cspell:ignore DOPLNIT Píšu ctools
 /**
  * Tests the initial content and the structured data of its articles.
  *
  * The content model comes from config/sync, the content from content/*.json,
- * the sample articles of local development from content-samples/*.json.
+ * the sample articles of local development from content/samples/*.json.
  */
 #[Group('adam_site')]
 #[RunTestsInSeparateProcesses]
