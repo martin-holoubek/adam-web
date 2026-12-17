@@ -1,0 +1,33 @@
+uuid: 71363fc4-ad76-4a1d-9332-7d7577343ace
+langcode: cs
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.tags
+  module:
+    - language
+    - taxonomy
+id: tags_cs
+label: 'Tags (Czech)'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/pisu/stitek/[term:name]'
+selection_criteria:
+  340e1d19-473d-47c3-84cc-de91690cf503:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      tags: tags
+  67f89ae0-521e-4c21-8714-1d80ffab8638:
+    id: language
+    negate: false
+    context_mapping:
+      language: 'taxonomy_term:langcode:language'
+    langcodes:
+      cs: cs
+selection_logic: and
+weight: 2
+relationships:
+  'taxonomy_term:langcode:language':
+    label: null

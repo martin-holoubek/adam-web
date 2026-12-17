@@ -1,0 +1,33 @@
+uuid: 7529cd53-1c9e-4b59-a11d-1f0a64daa2a1
+langcode: cs
+status: true
+dependencies:
+  config:
+    - node.type.article
+  module:
+    - language
+    - node
+id: article_en
+label: 'Articles (English)'
+type: 'canonical_entities:node'
+pattern: '/writing/[node:title]'
+selection_criteria:
+  3ddb797f-eac9-46f7-b785-f10b64aef29b:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      article: article
+  e541176f-3405-4366-88da-70d871ea247d:
+    id: language
+    negate: false
+    context_mapping:
+      language: 'node:langcode:language'
+    langcodes:
+      en: en
+selection_logic: and
+weight: 1
+relationships:
+  'node:langcode:language':
+    label: null

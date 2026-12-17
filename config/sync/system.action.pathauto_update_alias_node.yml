@@ -1,0 +1,16 @@
+uuid: d2655f29-a0dd-43cb-a3c1-1bd60a4ce06c
+langcode: cs
+status: true
+dependencies:
+  module:
+    - pathauto
+  enforced:
+    module:
+      - node
+_core:
+  default_config_hash: Cr0CsPUSuio4ClP7bOTqHBefJOLtN5KPyKyYj9E4qvQ
+id: pathauto_update_alias_node
+label: 'Aktualizovat URL alias'
+type: node
+plugin: pathauto_update_alias
+configuration: {  }

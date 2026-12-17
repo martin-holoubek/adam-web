@@ -1,0 +1,33 @@
+uuid: 8c960869-e0c1-46f3-b213-86b14e79574c
+langcode: cs
+status: true
+dependencies:
+  config:
+    - node.type.article
+  module:
+    - language
+    - node
+id: article_cs
+label: 'Articles (Czech)'
+type: 'canonical_entities:node'
+pattern: '/pisu/[node:title]'
+selection_criteria:
+  6bf114ff-f770-44fc-b934-5e2341b816df:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      article: article
+  961d9bf6-6ccf-4bbd-bb60-3096098e61c0:
+    id: language
+    negate: false
+    context_mapping:
+      language: 'node:langcode:language'
+    langcodes:
+      cs: cs
+selection_logic: and
+weight: 0
+relationships:
+  'node:langcode:language':
+    label: null

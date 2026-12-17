@@ -1,0 +1,33 @@
+uuid: b21d5744-b81d-4e55-ac4f-24d5cc75e156
+langcode: cs
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.tags
+  module:
+    - language
+    - taxonomy
+id: tags_en
+label: 'Tags (English)'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/writing/tag/[term:name]'
+selection_criteria:
+  86a1d7bd-9e91-4e20-8913-433a2f535200:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      tags: tags
+  789dcdb5-9c47-4272-99b7-c9c3765716b0:
+    id: language
+    negate: false
+    context_mapping:
+      language: 'taxonomy_term:langcode:language'
+    langcodes:
+      en: en
+selection_logic: and
+weight: 3
+relationships:
+  'taxonomy_term:langcode:language':
+    label: null
