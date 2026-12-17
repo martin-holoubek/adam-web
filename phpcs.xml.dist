@@ -4,6 +4,7 @@
   <description>Drupal and DrupalPractice standards for the custom modules and themes.</description>
   <file>web/modules/custom</file>
   <file>web/themes/custom</file>
+  <file>assets/prelaunch</file>
   <arg name="extensions" value="php,module,inc,install,test,profile,theme,info,txt,md,yml"/>
   <arg name="colors"/>
   <arg value="sp"/>

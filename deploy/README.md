@@ -30,7 +30,9 @@ it. The upload never touches `deploy/rsync-exclude.txt` (not uploaded, never del
 2. **Settings** – on the server create `~/adam-web/web/sites/default/settings.local.php` from
    `deploy/settings.local.php.example` (database, `hash_salt`, private temporary folder, optionally the e-mail for
    security update notifications). Type the password by hand; never commit it. Apart from this file (and the
-   private `tmp/` that the script creates) the folder must be empty or missing.
+   private `tmp/` that the script creates) the folder must be empty or missing. **Before the website opens**
+   keep the pre-launch gate of the example in the file with the owner's public IP address – see
+   [Before the website opens](#before-the-website-opens).
 3. **Dry run** – `deploy/deploy.sh --first` checks that `~/adam-web` is missing or holds nothing but
    `web/sites/default/settings.local.php` and `tmp/`, and shows what would be uploaded; nothing changes. Any
    other file – e.g. another website deployed there by other means – stops it, with the list of what was found.
@@ -53,7 +55,31 @@ it. The upload never touches `deploy/rsync-exclude.txt` (not uploaded, never del
 8. **Cron** – an hourly job in the hosting administration with the full path of PHP and the site URI:
    `PHP=<full path of php8.5> bash ~/adam-web/deploy/drush.sh --uri=https://adam.holoubek.com --quiet cron`;
    once it runs, uninstall Automated Cron locally and deploy the configuration.
-9. **Monitoring** – an external uptime monitor and the security update e-mail (step 2).
+9. **Monitoring** – an external uptime monitor and the security update e-mail (step 2); while the
+   pre-launch gate is on, the monitor sees HTTP 503.
+
+## Before the website opens
+
+The website may run on the hosting before it opens to everybody: `settings.local.php` on the server calls the
+pre-launch gate `assets/prelaunch/gate.php` with the client addresses that see it (IPv4 or IPv6, single
+addresses or CIDR ranges). Everybody else gets `assets/prelaunch/prelaunch.html` – a page of its own, without
+scripts and without requests to other servers – with HTTP 503, `Retry-After` and `noindex`, so search engines
+treat it as temporary. The addresses stay in `settings.local.php` and never go into the repository.
+
+- **Behind the gate:** every PHP entry point that loads `settings.php` – the pages, the administration and
+  the login, `sitemap.xml`, the feeds. **Not behind it:** Drush and the cron job (command line) and the files
+  the web server serves itself: theme assets and uploaded files (their addresses are not published anywhere
+  while the pages are closed). `.htaccess` refuses the initial content of the site module
+  (`modules/custom/*/content/`), the text files of core, modules and themes, `core/install.php` and
+  `update.php` in any case.
+- **Fails closed:** an empty list, an invalid address or a missing page file lets nobody in.
+- **Check after step 7:** from the allowed address the website loads; from another network (a phone on
+  mobile data with Wi-Fi off) the pre-launch page shows. PHP must see the real client address
+  (`REMOTE_ADDR`): behind a proxy that hides it, everybody gets the page. When the domain has an IPv6
+  address (AAAA) and the home network IPv6 too, the browser connects over IPv6 – add the IPv6 range of
+  the home network (`/64`).
+- **Open the website:** delete the two lines of the gate from `settings.local.php` – no deployment needed –
+  and check the website from another network.
 
 ## A failed first deployment
 

@@ -7,6 +7,7 @@ parameters:
   paths:
     - web/modules/custom
     - web/themes/custom
+    - assets/prelaunch
   fileExtensions:
     - php
     - module

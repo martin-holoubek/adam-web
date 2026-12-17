@@ -24,6 +24,14 @@
   RewriteEngine on
   # the Symfony runtime entry point of the scaffold is not meant to be requested directly
   RewriteRule ^autoload_runtime\.php$ - [F]
+  # the installer and the update script: the site is installed and updated with Drush only
+  # (a second safeguard against taking over a site through the installer, SA-CORE-2026-017)
+  RewriteRule ^(core/install|update)\.php$ - [F]
+  # files the web server would serve itself, past the pre-launch gate of settings.local.php:
+  # the initial content of the site modules (content/*.json – the whole text of the site) and the
+  # text files of core, modules and themes (versions, changelogs)
+  RewriteRule ^modules/custom/[^/]+/content/ - [F]
+  RewriteRule ^(core|modules|themes|profiles)/.+\.(txt|md)$ - [F]
   # http:// → https:// on the production domain (a proxy in front of Apache may report HTTPS in
   # X-Forwarded-Proto); the choice between www and the bare domain is added at the first deployment
   RewriteCond %{HTTP_HOST} ^(www\.)?adam\.holoubek\.com$ [NC]

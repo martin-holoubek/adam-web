@@ -36,3 +36,10 @@ $settings['file_temp_path'] = dirname(DRUPAL_ROOT) . '/tmp';
 // Only if the hosting terminates HTTPS in a proxy in front of Apache (canonical/hreflang would show http://):
 // $settings['reverse_proxy'] = TRUE;
 // $settings['reverse_proxy_addresses'] = ['<proxy IP from the hosting>'];
+
+// Pre-launch gate (assets/prelaunch/gate.php): until the website opens, only the listed client addresses
+// (IPv4/IPv6, CIDR ranges) see it; everybody else gets the page assets/prelaunch/prelaunch.html with HTTP 503
+// (temporary for search engines) and noindex. Drush and cron are not affected. An empty list lets nobody in.
+// Open the website by deleting these two lines – no deployment needed. The addresses stay on the server.
+require_once dirname(DRUPAL_ROOT) . '/assets/prelaunch/gate.php';
+\AdamWeb\Prelaunch\gate(['<public IP address of the owner>']);
